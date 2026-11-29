@@ -1,0 +1,61 @@
+name: Verify relocated scientific evaluation
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, docs/final-structure-simplification]
+    paths:
+      - reports/evaluation/**
+      - web/tests/**
+      - web/tests-browser/replay.test.mjs
+      - .github/workflows/evaluation-verification.yml
+permissions:
+  contents: read
+jobs:
+  evaluation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.14.10'
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: '24'
+      - name: Install unchanged scientific dependency pins
+        run: python -m pip install -r reports/evaluation/requirements.txt
+      - name: Verify relocation, original artifacts and Python regressions
+        run: |
+          python -B -m reports.evaluation.relocation
+          python -B -m unittest reports.evaluation.tests reports.evaluation.refinement.tests deployment.azure.test_context deployment.azure.test_deployment deployment.decoupled.test_backend deployment.decoupled.test_frontend
+          python -B -m unittest discover -s web/tests
+          python -B -m unittest discover -s tests
+      - name: Verify replay scheduler
+        run: node --test web/tests-browser/replay.test.mjs
+      - name: Verify Markdown links and production static-asset parity
+        run: |
+          python -B - <<'PY'
+          import hashlib, json, re, subprocess, tempfile
+          from pathlib import Path
+          from frontend.build import build
+          assert not Path('technical_evaluation').exists()
+          links = 0
+          for filename in subprocess.check_output(['git', 'ls-files', '*.md'], text=True).splitlines():
+              path = Path(filename)
+              for target in re.findall(r'!?\[[^\]]*\]\(([^)]+)\)', path.read_text(encoding='utf8')):
+                  target = target.strip('<>').split('#')[0]
+                  if not target or '://' in target or target.startswith(('mailto:', '/')):
+                      continue
+                  assert (path.parent / target.replace('%20', ' ')).exists(), (filename, target)
+                  links += 1
+          expected = json.loads(Path('docs/replay-preview/production-release/Static_Parity.json').read_text())['files']
+          with tempfile.TemporaryDirectory() as folder:
+              result = build(Path(folder) / 'output')
+              actual = {('/' if r['path'] == 'static/index.html' else '/' + r['path'].removeprefix('static/')): r['sha256'] for r in result['files'] if r['path'].startswith('static/')}
+              assert len(result['files']) == 11
+              for row in expected:
+                  assert actual[row['path']] == row['sha256'], row['path']
+          print(f'PASS: {links} relative Markdown links; production static assets identical')
+          PY
