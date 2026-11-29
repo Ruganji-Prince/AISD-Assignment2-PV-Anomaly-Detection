@@ -7,11 +7,12 @@ on:
       - Dockerfile
       - pyproject.toml
       - uv.lock
-      - technical_evaluation/refinement/fixtures/**
+      - reports/evaluation/refinement/fixtures/**
       - web/**
       - src/inference/**
       - .github/workflows/container-verification.yml
-      - technical_evaluation/refinement/container_verify.py
+      - reports/evaluation/refinement/container_verify.py
+      - deployment/azure_identity/run_original_container_checks.py
 permissions:
   contents: read
 jobs:
@@ -27,4 +28,4 @@ jobs:
         with:
           persist-credentials: false
       - name: Build and run nonroot original-model container
-        run: python3 technical_evaluation/refinement/container_verify.py --python-version ${{ matrix.python }}
+        run: python3 deployment/azure_identity/run_original_container_checks.py --python-version ${{ matrix.python }}

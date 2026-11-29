@@ -50,9 +50,9 @@ playwright-report/
 test-results/
 
 # Publish only curated refinement JSON evidence; keep generated arrays/models excluded.
-!technical_evaluation/refinement/results/
-technical_evaluation/refinement/results/*
-!technical_evaluation/refinement/results/*.json
-!technical_evaluation/refinement/results/calibration/
-technical_evaluation/refinement/results/calibration/*
-!technical_evaluation/refinement/results/calibration/*.json
+!reports/evaluation/refinement/results/
+reports/evaluation/refinement/results/*
+!reports/evaluation/refinement/results/*.json
+!reports/evaluation/refinement/results/calibration/
+reports/evaluation/refinement/results/calibration/*
+!reports/evaluation/refinement/results/calibration/*.json

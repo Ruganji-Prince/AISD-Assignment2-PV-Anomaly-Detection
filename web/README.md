@@ -30,7 +30,7 @@ Frozen TRAIN positions [0,1,006,129), without filtering or new fitting. Values b
 
 Class-conditional ranges overlap. These intervals are **not guaranteed classification thresholds or Random Forest decision boundaries**. The model evaluates joint combinations of four electrical measurements and its fitted preprocessing. Class4, natural building shade, is an **environmental condition**, not a hardware fault.
 
-[Complete statistics: minimum, maximum, quartiles, median, mean and sample standard deviation](../technical_evaluation/PV_Class_Measurement_Ranges.md) | [Full-precision CSV](../technical_evaluation/PV_Class_Measurement_Ranges.csv) | [Deterministic analysis script](../technical_evaluation/class_measurement_ranges.py) | [Replay selection and limits](../technical_evaluation/PV_Replay_Selection_Method.md).
+[Complete statistics: minimum, maximum, quartiles, median, mean and sample standard deviation](../reports/evaluation/PV_Class_Measurement_Ranges.md) | [Full-precision CSV](../reports/evaluation/PV_Class_Measurement_Ranges.csv) | [Deterministic analysis script](../reports/evaluation/class_measurement_ranges.py) | [Replay selection and limits](../reports/evaluation/PV_Replay_Selection_Method.md).
 
 ### Five fixed historical reference examples
 
@@ -48,7 +48,7 @@ These are the five original [historical reference fixtures](../deployment/exampl
 
 ### Current static build and local checks
 
-Use the pinned Python3.14.10 environment and `technical_evaluation/requirements.txt`. Run from the repository root, with Git and Node on PATH:
+Use the pinned Python3.14.10 environment and `reports/evaluation/requirements.txt`. Run from the repository root, with Git and Node on PATH:
 
 ```sh
 python -B -m unittest discover -s web/tests

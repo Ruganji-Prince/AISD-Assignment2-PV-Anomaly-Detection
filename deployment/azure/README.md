@@ -49,7 +49,7 @@ Use Git, an authenticated Azure CLI and the existing exact Python 3.14.10 scient
 
 ```sh
 python -B -m unittest deployment.azure.test_context deployment.azure.test_deployment -v
-python -B -m technical_evaluation.refinement.verify
+python -B -m reports.evaluation.refinement.verify
 python -B -m deployment.azure.deploy
 ```
 

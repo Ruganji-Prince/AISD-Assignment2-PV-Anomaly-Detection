@@ -43,13 +43,13 @@ Screenshots show actual local-model outputs, not fabricated predictions:
 
 ## Reproduce locally
 
-Use the existing pinned Python 3.14.10 environment (`technical_evaluation/requirements.txt`), Git and Node on PATH. Install the existing browser dependencies if needed:
+Use the existing pinned Python 3.14.10 environment (`reports/evaluation/requirements.txt`), Git and Node on PATH. Install the existing browser dependencies if needed:
 
 ```sh
 npm --prefix web ci
 npx --prefix web playwright install chromium
 node --test web/tests-browser/replay.test.mjs
-python -B -m unittest technical_evaluation.tests technical_evaluation.refinement.tests deployment.azure.test_context deployment.azure.test_deployment deployment.decoupled.test_backend deployment.decoupled.test_frontend
+python -B -m unittest reports.evaluation.tests reports.evaluation.refinement.tests deployment.azure.test_context deployment.azure.test_deployment deployment.decoupled.test_backend deployment.decoupled.test_frontend
 python -B -m unittest discover -s web/tests
 python -B -m unittest discover -s tests
 python -B web/tests-browser/run_replay_checks.py --legacy
