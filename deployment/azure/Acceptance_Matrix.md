@@ -1,6 +1,6 @@
-# Azure extension acceptance and Rubric 5 evidence
+# Azure deployment verification record
 
-The official Technical Evaluation Grid has five categories of twenty points. This subsequent engineering extension adds reproducible Azure serving evidence without changing the protected submission, classifier selection, scientific findings or historical TEST limitations. The existing mock assessment remains **91/100**, with **18/20 for Rubric 5**. A second platform alone does not justify a score increase; the complete-path/size targets, billed-consumption visibility, tail/cold behavior and distributed-rate-limit limitations remain.
+The official Technical Evaluation Grid has five categories of twenty points. This subsequent engineering extension adds reproducible Azure serving evidence without changing the protected submission, classifier selection, scientific findings or historical TEST limitations. The complete-path/size targets, billed-consumption visibility, tail/cold behavior and distributed-rate-limit limitations remain explicit.
 
 | Requirement | Implementation / measured evidence | Status | Limitation |
 | --- | --- | --- | --- |
@@ -29,6 +29,6 @@ The official Technical Evaluation Grid has five categories of twenty points. Thi
 
 ## Relationship to existing academic evidence
 
-The [Rubric Compliance Matrix](../../technical_evaluation/Rubric_Compliance_Matrix.md), [Technical Evaluation Report](../../technical_evaluation/Technical_Evaluation_Report.md), [43-row evidence index](../../technical_evaluation/defense/Rubric_Evidence_Index.md), [Submission Readiness](../../technical_evaluation/defense/Submission_Readiness.md), [Professor Quick Start](../../technical_evaluation/defense/Professor_Quick_Start.md) and [Technical Defense Guide](../../technical_evaluation/defense/Technical_Defense_Guide.md) were reviewed. They remain historical verified deliverables, with the current91/100 refinement assessment retained. This extension supplies Rubric 5 cloud-container, actual Azure configuration, parity, latency/resource and cost evidence through a separate dated index. Earlier records are not rewritten to imply that Azure existed at the submission tag.
+The [Rubric Compliance Matrix](../../technical_evaluation/Rubric_Compliance_Matrix.md), [Technical Evaluation Report](../../technical_evaluation/Technical_Evaluation_Report.md), [43-row evidence index](../../technical_evaluation/defense/Rubric_Evidence_Index.md), [Submission Readiness](../../technical_evaluation/defense/Submission_Readiness.md), [Professor Quick Start](../../technical_evaluation/defense/Professor_Quick_Start.md) and [Technical Defense Guide](../../technical_evaluation/defense/Technical_Defense_Guide.md) were reviewed. They remain historical verified deliverables. This extension supplies Rubric 5 cloud-container, actual Azure configuration, parity, latency/resource and cost evidence through a separate dated index. Earlier records are not rewritten to imply that Azure existed at the submission tag.
 
 No new train/validation/test split, preprocessing fit, model/feature/threshold choice, calibration deployment or model-performance claim is introduced. The original scientific evidence and limitations continue to support Rubrics 1-4. No official professor grade is claimed.

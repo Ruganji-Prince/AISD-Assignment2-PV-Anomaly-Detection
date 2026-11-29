@@ -1,6 +1,6 @@
 # Decoupled production deployment - 27 November 2026
 
-> Current release: both official services are verified live as of 28 November 2026. See the [final release and submission freeze](../../docs/final-release/README.md). The earlier checkpoint evidence below remains historical.
+> Current production: see the [historical replay release and verification](../../docs/replay-preview/production-release/README.md). All configuration identifiers and measurements below describe the 27 November checkpoint.
 
 
 Historical checkpoint status: production cutover completed and verified. Production Vercel deployment `dpl_H77uanaDrGutfBv5vJkb5825u3Gi` serves the verified static frontend; GitHub `main` integration was completed in merge commit `d8e1b52860f587c0cf7e3d2be07dc555c2f139e6`.
@@ -9,11 +9,11 @@ Historical checkpoint status: production cutover completed and verified. Product
 
 ## Evidence and architecture
 
-See [architecture diagram](Architecture.md), [API contract](API_Contract.md), [startup handling](Cold_Start_Handling.md), [security](Security_Verification.md), [acceptance matrix](Acceptance_Matrix.md), [performance](Performance_Evaluation.md), [demonstration](Professor_Demonstration.md), [cutover plan](Production_Cutover_Plan.md) and [rollback](Rollback_Guide.md).
+See [architecture diagram](Architecture.md), [API contract](API_Contract.md), [startup handling](Cold_Start_Handling.md), [security](Security_Verification.md), [acceptance matrix](Acceptance_Matrix.md), [performance](Performance_Evaluation.md), [cutover plan](Production_Cutover_Plan.md) and [rollback](Rollback_Guide.md).
 
 [Actual deployment output](Frontend_Deployment_Verification.json) contains nine files: routing configuration plus eight served static assets, zero inference functions, zero models and zero Python runtime files. [Browser network evidence](Browser_Network_Verification.json) records five actual Azure predictions, failure handling and duplicate prevention. [Cross-cloud verification](Cross_Cloud_Integration_Verification.json) checks five original-model predictions, explicit CORS and seven rejected invalid payloads. These historical TEST fixtures establish deployment consistency, not independent model accuracy.
 
-Backend source is cf295ed02ce909001f67e7d0199805e79ef2aff6; active revision is pv-anomaly-detection--cors-cf295ed. Immutable image is `ghcr.io/ruganji-prince/pv-anomaly-detection@sha256:234cba831be3b1465a8447c16922602dc54f5f0dcb3a86cc5b465c0890e5023f`. [Container tests](Backend_Container_Verification.json), [public registry verification](Backend_Registry_Verification.json) and [unchanged original Docker tests](Original_Docker_Verification.json) passed. The old revision and image remain available.
+At this historical checkpoint, backend source was cf295ed02ce909001f67e7d0199805e79ef2aff6; the active revision was pv-anomaly-detection--cors-cf295ed. Immutable image is `ghcr.io/ruganji-prince/pv-anomaly-detection@sha256:234cba831be3b1465a8447c16922602dc54f5f0dcb3a86cc5b465c0890e5023f`. [Container tests](Backend_Container_Verification.json), [public registry verification](Backend_Registry_Verification.json) and [unchanged original Docker tests](Original_Docker_Verification.json) passed. The old revision and image remain available.
 
 ## Local reproduction
 
@@ -48,4 +48,4 @@ Build with `python -m frontend.build --output <fresh-project>/.vercel/output --m
 
 ## Limitations
 
-Scale-to-zero remains enabled. Startup polling is bounded at 120 seconds and prediction at 60 seconds; startup success is not guaranteed. No keepalive, paid capacity or availability SLA is claimed. The browser benchmark is a small warm sample. Public ingress has existing bounded validation/capacity controls, not distributed abuse protection. Unmet 10 ms / 10 MiB targets and the 91/100 mock assessment (Rubric 5: 18/20) remain unchanged. No calibrated confidence, physical causality, production readiness or new scientific accuracy result is claimed.
+Scale-to-zero remains enabled. Startup polling is bounded at 120 seconds and prediction at 60 seconds; startup success is not guaranteed. No keepalive, paid capacity or availability SLA is claimed. The browser benchmark is a small warm sample. Public ingress has existing bounded validation/capacity controls, not distributed abuse protection. Unmet 10 ms / 10 MiB targets remain unchanged. No calibrated confidence, physical causality, production readiness or new scientific accuracy result is claimed.

@@ -1,6 +1,8 @@
 # Azure PV inference engineering extension
 
-**[Open Azure application](https://pv-anomaly-detection.wittygrass-37610045.francecentral.azurecontainerapps.io)** | [Existing Vercel application](https://pv-anomaly-detection-prince-r-k.vercel.app) | [Five-minute professor demonstration](Professor_Azure_Demonstration.md)
+> Historical deployment checkpoint: 27 November 2026. Resource identifiers and measurements below describe that release. For current frontend/backend identities, see the [production release evidence](../../docs/replay-preview/production-release/README.md).
+
+**[Open Azure application](https://pv-anomaly-detection.wittygrass-37610045.francecentral.azurecontainerapps.io)** | [Existing Vercel application](https://pv-anomaly-detection-prince-r-k.vercel.app)
 
 The approved original RF E4 application is deployed to Azure Container Apps in France Central. The protected `submission-ready-20261124` snapshot, original model/scientific artifacts, existing Vercel production and four-step interface are preserved. This engineering extension is published on `engineering/azure-container-20261127`; it does not replace the submission tag or rewrite main history.
 
@@ -28,7 +30,7 @@ The approved original RF E4 application is deployed to Azure Container Apps in F
 | Logging/secrets | No persistent Log Analytics, app secrets or registry credentials |
 | Actual costs | Resource-group ActualCost query returned no rows; delayed/unverified charges, not a zero-cost guarantee |
 
-The original10 ms complete-path and10 MiB model targets remain unmet: measured server p95 exceeds10 ms and the unchanged artifact is11.665 MiB. Historical TEST references establish parity only, not independent generalization. The current engineering mock assessment remains91/100, Rubric 5=18/20.
+The original10 ms complete-path and10 MiB model targets remain unmet: measured server p95 exceeds10 ms and the unchanged artifact is11.665 MiB. Historical TEST references establish parity only, not independent generalization.
 
 ## Evidence navigation
 
