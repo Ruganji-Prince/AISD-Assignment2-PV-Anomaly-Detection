@@ -4,11 +4,11 @@
 
 A research system for five-class photovoltaic operating-state classification under sparse sensing constraints. The project combines an audited preprocessing workflow, retrospective model comparison, and a static web application that submits four electrical measurements to the preserved Random Forest E4 model on Azure.
 
-## 2. Problem statement and objectives
+## Problem statement and objectives
 
 The objective is to compare predictive performance, physical measurement requirements, interpretability and computational cost. Natural building shade is treated as an environmental operating condition rather than hardware failure. The deployed application demonstrates original-model inference; hosting does not establish field reliability or independent generalization.
 
-## 3. Dataset and operating classes
+## Dataset and operating classes
 
 **Task Type: Multiclass Classification.** The [original dataset](https://github.com/clayton-h-costa/pv_fault_dataset), pinned at `e9ed8ad8072dcb3ffc643b0f3604219798708551`, accompanies [Lazzaretti et al. (2020)](https://doi.org/10.3390/s20174688).
 
@@ -35,7 +35,7 @@ The source describes DC RMS electrical quantities calculated every second, one-s
 
 Preview of the raw photovoltaic monitoring dataset. First ten observations in exported source order. All ten have f_nv = 0.
 
-## 4. System architecture
+## System architecture
 
 ```mermaid
 flowchart LR
@@ -58,7 +58,7 @@ The browser loads static assets from Vercel and sends prediction requests direct
 
 [API contract](deployment/decoupled/API_Contract.md) | [Current production evidence and rollback](docs/replay-preview/production-release/README.md) | [Container provenance](deployment/azure/Container_Provenance.json)
 
-## 5. Data preprocessing and feature engineering
+## Data preprocessing and feature engineering
 
 The export contains zero conventional missing cells and 1,373,798 complete rows; this does not identify MCAR/MAR/MNAR or prove uninterrupted monitoring. The 62 paired irr/pvt zeros remain observed suspicious values rather than confirmed missingness. The single irradiance value of −0.0381 W/m² follows the existing −1 ≤ irr < 0 clamp convention; valid negative Celsius values remain unchanged. No automatic statistical outlier deletion or capping is applied.
 
@@ -74,7 +74,7 @@ The frozen split excludes 104,231 separator positions. The separator criterion i
 
 [Approved Phase 1 report](phase1_strategy/Phase1_Strategy_Report.pdf) | [Executed preprocessing notebook](phase2_implementation/notebooks/Phase2_Preprocessing_Implementation.ipynb) | [Assignment 3 preprocessing report](phase2_implementation/reports/Assignment3_Phase2.pdf) | [Eight diagnostics](phase2_implementation/preprocessing_diagnostics/README.md) | [Preprocessing reproduction](phase2_implementation/Reproduction_Guide.md)
 
-## 6. Model training, comparison and selection
+## Model training, comparison and selection
 
 The recovered original candidates are Logistic Regression F6, Random Forest E4 and LightGBM E4. All 21 archived sensor/family configurations were compared on validation block 13. RF E4 was the only evaluated configuration meeting the four archived validation sensing/performance constraints; separate size and latency targets were not met. This is not a globally minimum-sensor claim.
 
@@ -82,7 +82,7 @@ The preserved RF has 100 trees, max_depth=10, min_samples_leaf=20, max_features=
 
 [Model-selection protocol and report](reports/Model_Selection_and_Deployment.md) | [Reproduction evidence](reports/model_verification.json) | [Validation sensor comparisons](phase2_implementation/stage2/evidence/sensor_ablation_validation.csv) | [Model provenance](models/rf_e4/provenance.json)
 
-## 7. Experimental results and evaluation metrics
+## Experimental results and evaluation metrics
 
 **VALIDATION block 13 only: 32,800 observations; model selection.**
 
@@ -104,7 +104,7 @@ Historical TEST had already been inspected. These results are retrospective, not
 
 RF E4 archived p95 latency is 36.808295 ms and artifact size is 11.665363312 MiB; both exceed the separate 10 ms / 10 MiB targets. Archived model timing, server timing and network latency are different quantities. [RF confusion matrix](phase2_implementation/stage3/figures/test_confusion_RF__E4.png) | [Resource comparisons](phase2_implementation/stage3/evidence/final_candidate_comparison.csv) | [Measured cloud comparison](deployment/azure/Cloud_Comparison.md)
 
-## 8. Explainability and class-specific electrical patterns
+## Explainability and class-specific electrical patterns
 
 Permutation importance and native LightGBM Tree SHAP use a fixed balanced validation sample; vdc2 has the largest mean permutation loss for each frozen candidate. These predictive associations do not establish causality. Descriptive mutual information, model explanations and observed class distributions have different purposes.
 
@@ -120,7 +120,7 @@ The following intervals are the observed TRAIN P5–P95 marginal ranges, rounded
 
 [Complete class statistics and joint-pattern analysis](technical_evaluation/PV_Class_Measurement_Ranges.md) | [Full-precision CSV](technical_evaluation/PV_Class_Measurement_Ranges.csv) | [Deterministic analysis script](technical_evaluation/class_measurement_ranges.py)
 
-## 9. Web application and inference modes
+## Web application and inference modes
 
 The four-step interface covers PV Measurements, PV Scenarios, Graphical Analysis and Model Assessment. Keyboard navigation, responsive layouts, input validation, loading/error states and actual-class explanations are retained.
 
@@ -131,7 +131,7 @@ The full selected TRAIN pool has 137/150 agreements (91.33%) and 13 retained dis
 
 [Web setup and interface documentation](web/README.md) | [Replay selection method](technical_evaluation/PV_Replay_Selection_Method.md) | [Replay provenance](technical_evaluation/PV_Replay_Verification.json) | [Five original reference cases](deployment/example_cases.json)
 
-## 10. Installation and reproducibility
+## Installation and reproducibility
 
 Run from repository root with Python 3.14.10, Git and Node available. Original training used Python 3.14.7; runtime compatibility is recorded separately. Only the trusted supplied pickle is supported; arbitrary pickle replacement is unsafe.
 
@@ -154,7 +154,7 @@ The build includes exactly eleven allowlisted files, including the curated repla
 
 [Detailed environment and reproduction guide](technical_evaluation/Reproduction_Guide.md) | [Preprocessing reproduction](phase2_implementation/Reproduction_Guide.md) | [Runtime lock](web/requirements.lock)
 
-## 11. Testing and deployment
+## Testing and deployment
 
 ```sh
 python -B -m unittest technical_evaluation.tests technical_evaluation.refinement.tests deployment.azure.test_context deployment.azure.test_deployment deployment.decoupled.test_backend deployment.decoupled.test_frontend
@@ -167,13 +167,13 @@ The verified production release passed 53 Python tests, 14 Node tests, five manu
 
 [Production verification and screenshots](docs/replay-preview/production-release/README.md) | [API contract](deployment/decoupled/API_Contract.md) | [Security controls](deployment/decoupled/Security_Verification.md) | [Startup handling](deployment/decoupled/Cold_Start_Handling.md) | [Cost analysis](deployment/azure/Cost_Analysis.md)
 
-## 12. Limitations and future work
+## Limitations and future work
 
 Historical TEST exposure, a single experimental study, rare-fault concentration and absent timestamps limit generalization claims. Induced faults, simulated noise/dropout and selected TRAIN demonstrations are not independent field validation. Missing-channel experiments do not mean the deployed API accepts absent electrical channels. Prospective multi-site evaluation, trustworthy timestamps, calibration/safety review, operational monitoring and distributed abuse controls remain future work.
 
 Azure scales to zero. A historical zero-to-running request took 56.94 seconds; startup polling is bounded at 120 seconds and normal prediction requests at 60 seconds. No always-on SLA, scheduled warming or industrial safety certification is claimed. The original model-size and complete-path latency targets remain unmet. Cost estimates depend on allocated activity and shared grants; delayed billing evidence does not establish zero charges or remaining student credit. Accessibility checks are sampled, not exhaustive assistive-technology certification.
 
-## 13. References and important supporting documents
+## References and important supporting documents
 
 - Lazzaretti et al. (2020), [dataset-associated paper](https://doi.org/10.3390/s20174688), [original release](https://github.com/clayton-h-costa/pv_fault_dataset), [source README](phase1_strategy/PRIMARY_SOURCE_README.md) and [license](phase1_strategy/PRIMARY_SOURCE_LICENSE.txt).
 - [Phase 1 strategy and audit evidence](phase1_strategy/Supporting_Evidence_Index.md).
