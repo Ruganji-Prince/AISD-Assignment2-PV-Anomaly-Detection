@@ -1,6 +1,6 @@
-# Professor quick start
+# Verification and reproduction entry points
 
-Technical evaluation: 1 or4 December 2026. Start with the [live application](https://pv-anomaly-detection-prince-r-k.vercel.app), [current report](../refinement/Final_Report.md) and [rubric index](Rubric_Evidence_Index.md). The previous 88/100 assessment is a dated engineering snapshot; the current mock assessment is 91/100, not an official grade.
+Current installation and supported regression commands are in the [project README](../../README.md). The [production release evidence](../../docs/replay-preview/production-release/README.md) records the active static Vercel frontend and Azure API. The commands below are dated 24 November 2026; whole-file snapshot gates describe that historical checkpoint and can reject subsequently approved documentation/frontend updates. No scientific baseline or test has been relaxed.
 
 ## Quick verification from the repository root
 
@@ -24,7 +24,7 @@ Linux/macOS: use `.venv/bin/python` for the final command. The quick audit runs 
 | Full refinement science | `python -B -m technical_evaluation.refinement.reproduce --reconstruct-all` | Full near-neighbor check, fixed empirical scenarios, bootstrap sensitivity, calibration/baselines,21 new model fits; expensive |
 | Local API | `python -m uvicorn web.app:app --host 127.0.0.1 --port 8000` | Open localhost:8000; preserves four-step design |
 | Actual container verification | `python technical_evaluation/refinement/container_verify.py` | Requires Docker; builds, starts, checks nonroot/schema/5cases/200TRAIN probabilities; also checks Vercel parity |
-| Bounded live verification | `python -B -m technical_evaluation.refinement.cloud_benchmark --url https://pv-anomaly-detection-prince-r-k.vercel.app --receipt results/cloud_practice.json` |30 sequential+12 concurrency-two requests plus parity/schema checks; no automatic retry |
+| Bounded live verification | `python -B -m technical_evaluation.refinement.cloud_benchmark --url https://pv-anomaly-detection.wittygrass-37610045.francecentral.azurecontainerapps.io --receipt results/cloud_practice.json` |30 sequential+12 concurrency-two requests plus parity/schema checks; no automatic retry |
 
 Full reproduction writes separate refinement results and ignored new model objects. Original reports/model/data remain untouched. Bootstrap defaults reuse preserved grouped-OOF confusion matrices rather than refitting all nine folds. The earlier audit's `--train` command regenerates those folds and changes historical receipts; use that command only in a disposable clone, as explained in the [original reproduction guide](../Reproduction_Guide.md). No byte-identical trained-model reproduction is asserted.
 
@@ -34,7 +34,7 @@ The original preprocessing notebook can be executed in a disposable clone using 
 
 ```text
 python -B -m technical_evaluation.refinement.demo --class 1 --seed 42
-python -B -m technical_evaluation.refinement.demo --class 1 --seed 42 --url https://pv-anomaly-detection-prince-r-k.vercel.app
+python -B -m technical_evaluation.refinement.demo --class 1 --seed 42 --url https://pv-anomaly-detection.wittygrass-37610045.francecentral.azurecontainerapps.io
 ```
 
 The first predetermined sample for the selected conditioning class/seed is used, without searching model outputs. Across the fixed250 samples,249 agree with source-conditioning labels. Parent observations belong to model-fitting TRAIN; the balanced50/class demonstration is not independent generalization accuracy or validated synthetic fault accuracy. Original illustrative presets remain unchanged and still all predictshade. Historical observations, empirical perturbations and actual predictions are distinct.

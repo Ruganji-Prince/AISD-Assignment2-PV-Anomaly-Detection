@@ -1,10 +1,10 @@
-# Student learning guide
+# Technical concepts and supporting evidence
 
 The five fixed historical demo references originate in the previously inspected TEST partition. They are parity/reproducibility examples, not independent accuracy evidence; [exact source positions](Submission_Readiness.md#exact-provenance-of-the-five-fixed-references) are documented. No new prediction-based example search is performed.
 
-Study physical/data foundations, then split integrity, models/evaluation, errors and software. Each concept includes a simple explanation, mathematics or contract, project relevance, actual source, measured result and an examination question/answer. The [walkthrough](Evaluation_Walkthrough.md) prepares a repository demonstration; the [mock examination](Mock_Technical_Examination.md) supports independent practice.
+The sections cover physical/data foundations, split integrity, models/evaluation, error analysis and software. Each concept connects its mathematical definition with source code, measured evidence and limitations. The [technical guide](Technical_Defense_Guide.md) provides a concise evidence-based summary.
 
-The assessment remains **91/100**, not an official grade. Original models/results, reconstructed experiments and production behavior are distinct. Historical TEST is not pristine. No independent-site validity, calibrated production confidence or physical-simulator validation is claimed.
+Original models/results, reconstructed experiments and production behavior are distinct. Historical TEST is not pristine. No independent-site validity, calibrated production confidence or physical-simulator validation is claimed.
 
 ## End-to-end architecture
 

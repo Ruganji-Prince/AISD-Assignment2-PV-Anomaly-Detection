@@ -1,6 +1,6 @@
 # Technical evaluation evidence
 
-Audit: 24 November 2026. Initial engineering self-assessment76/100; final88/100. These are conservative estimates, not an official grade.
+Historical technical audit: 24 November 2026. Numerical evidence and requirement traceability are retained. For current deployment status and supported checks, see the [project README](../README.md).
 
 Start with the [technical report](Technical_Evaluation_Report.md), [43-requirement matrix](Rubric_Compliance_Matrix.md), [reproduction guide](Reproduction_Guide.md) and [limitations](Limitations_and_Risks.md). The [initial audit](Initial_Rubric_Compliance_Matrix.md) is retained. All original academic deliverables remain in their original locations.
 

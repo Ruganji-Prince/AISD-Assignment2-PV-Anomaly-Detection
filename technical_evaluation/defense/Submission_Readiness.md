@@ -8,20 +8,7 @@ Preparation date:24 November2026. Evaluation:1 or4 December2026. This is a stabi
 - Production: [four-step application](https://pv-anomaly-detection-prince-r-k.vercel.app).
 - Verified application/runtime source commit: `869a0a5fbb3036a7a909746d87298ed5676bfffe`.
 - Final submission reference: [submission-ready-20261124](https://github.com/Ruganji-Prince/AISD-Assignment2-PV-Anomaly-Detection/tree/submission-ready-20261124). This immutable annotated tag records the final documentation-ready commit. Resolve its exact commit SHA with `git rev-list -n 1 submission-ready-20261124`. The completion message also reports the full final SHA. A file cannot literally contain its own commit hash; the tag avoids a misleading self-reference or history rewrite.
-- Current [43-requirement traceability](Rubric_Evidence_Index.md), [91/100 evidence-based assessment](../refinement/results/mock_assessment.json) and [technical report](../refinement/Final_Report.md).
-
-## Five-rubric summary
-
-| Rubric | Score/20 | Remaining deduction |
-| --- | ---: | --- |
-| Data hygiene/features/collinearity |18|Single-study physical validity and hypothetical stakeholder costs.|
-| Split integrity/leakage-free pipeline |18|Historical TEST exposure, missing timestamps/external sites, singleton rare-fault block.|
-| Modeling/evaluation rigor |18|Single-block calibration and assumption-sensitive grouped-OOF uncertainty.|
-| Error analysis/robustness |19|Simulated and TRAIN-derived demonstrations are not independent field validation.|
-| Reproducibility/cloud |18|Complete-path10ms/model10MiB targets, full platform cold/billedCPU and distributed rate limits unresolved.|
-| **Total** |**91/100**|Engineering mock assessment, not an official professor grade.|
-
-The grade is retained; improved navigation and study material do not justify an artificial increase.
+- Current [43-requirement traceability](Rubric_Evidence_Index.md) and [technical report](../refinement/Final_Report.md).
 
 ## Confirmed engineering evidence
 
@@ -46,7 +33,7 @@ uv venv --python 3.14.10 .venv
 uv pip install --python .venv -r technical_evaluation/requirements.txt
 .\.venv\Scripts\python.exe -B -m technical_evaluation.refinement.verify
 .\.venv\Scripts\python.exe -B -m technical_evaluation.defense.run_demo
-.\.venv\Scripts\python.exe -B -m technical_evaluation.defense.run_demo --url https://pv-anomaly-detection-prince-r-k.vercel.app
+.\.venv\Scripts\python.exe -B -m technical_evaluation.defense.run_demo --url https://pv-anomaly-detection.wittygrass-37610045.francecentral.azurecontainerapps.io
 ```
 
 Linux: replace `.\.venv\Scripts\python.exe` with `.venv/bin/python`. For Windows shell activation use `.\.venv\Scripts\Activate.ps1`; Linux uses `source .venv/bin/activate`. The portable commands below then use `python`.
@@ -55,7 +42,7 @@ Linux: replace `.\.venv\Scripts\python.exe` with `.venv/bin/python`. For Windows
 
 1. Explain the task and show model provenance/hash. Open the actual four-step application.
 2. Use historical dataset examples to show normal, short circuit, resistive degradation, open circuit and natural building shade. The returned prediction must be shown rather than assumed from scenario intent.
-3. Run `python -B -m technical_evaluation.defense.run_demo --url https://pv-anomaly-detection-prince-r-k.vercel.app`. It uses the five existing JSON references in their fixed order, compares every original CLI output field with the API, checks health/model identity, displays Server-Timing and verifies missing/negative/unexpected-target rejection.
+3. Run `python -B -m technical_evaluation.defense.run_demo --url https://pv-anomaly-detection.wittygrass-37610045.francecentral.azurecontainerapps.io`. It uses the five existing JSON references in their fixed order, compares every original CLI output field with the API, checks health/model identity, displays Server-Timing and verifies missing/negative/unexpected-target rejection.
 4. Explain original illustrative presets (all predictshade), historical references, and TRAIN-derived empirical demonstrations separately.249/250 agreement on TRAIN-derived perturbations is not independent accuracy or validated physical simulation.
 5. State the resource limits: sequential forest-only p95~6.74ms, complete server p95~16.99ms and network p95~638.94ms are distinct. The unchanged artifact is11.665MiB. Concurrent forest p95 can exceed10ms; no blanket target compliance is claimed.
 6. A readiness request can warm the model. Do not call a subsequent request a confirmed cold start or infer billedCPU from network time.
@@ -91,21 +78,6 @@ python -B -m technical_evaluation.defense.run_demo --url http://127.0.0.1:8000
 ```
 
 Open http://127.0.0.1:8000 for the identical four-step interface. If a local server cannot start, `python -B -m technical_evaluation.defense.run_demo` runs entirely offline CLI inference and validation. It makes no network calls and still demonstrates every fixed class/reference. A cloud outage is an availability limitation; the local fallback is not evidence that the cloud was live during the outage.
-
-## Preparation checklist
-
-- Explain every variable, nominal target and shade/hardware distinction without notes.
-- Derive IQR, Z-score, VIF, precision/recall/F1, AP and probability-scoring definitions.
-- Trace TRAIN-only fitting and point to the frozen bounds/validation roles.
-- Explain prior TEST exposure and why grouped folds lose class support.
-- Justify the four-input RF selection without claiming global minimal sensing or full engineering acceptance.
-- Explain calibration isolation and why no calibrated production confidence exists.
-- Separate permutation, SHAP, descriptive MI and causal interpretation.
-- Explain simulated stress, persistent dropout, near states and synthetic intent limitations.
-- Trace a JSON request through validation, fitted inference, error handling and timing headers.
-- Run quick verification and five fixed cases; rehearse both10-minute and20-minute walkthroughs.
-- Complete the [66-question examination](Mock_Technical_Examination.md) after studying the [learning guide](Student_Learning_Guide.md).
-- Prepare local fallback in advance; do not fit models or regenerate protected notebooks during the session.
 
 ## Remaining limitations
 

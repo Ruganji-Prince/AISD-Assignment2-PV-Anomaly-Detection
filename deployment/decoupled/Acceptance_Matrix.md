@@ -16,4 +16,4 @@
 | Production static cutover | [Completed cutover record](Production_Cutover_Plan.md); final production read-only verification | PASS | Deployment ID changed on preview-to-production promotion, assets matched |
 | Distributed rate protection and production reliability | [Security](Security_Verification.md) | PARTIAL | No paid WAF, distributed limiter or SLA |
 
-Rubric 5 evidence now includes actual independent frontend/backend hosting, direct browser requests, deployment boundaries, CORS, bounded startup and rollback. The prior mock assessment remains 91/100, including Rubric 5 at 18/20; no artificial score increase is made. [Performance limitations](Performance_Evaluation.md) remain explicit.
+Rubric 5 evidence now includes actual independent frontend/backend hosting, direct browser requests, deployment boundaries, CORS, bounded startup and rollback. [Performance limitations](Performance_Evaluation.md) remain explicit.

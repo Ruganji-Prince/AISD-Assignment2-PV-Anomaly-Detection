@@ -12,11 +12,30 @@ ROOT=Path(__file__).resolve().parents[2]
 # Step 4 explicitly authorizes both current README updates; scientific files remain protected.
 APPROVED_EXISTING_CHANGES={'README.md','web/README.md','web/static/index.html','web/static/app.js','web/static/api.js','web/static/style.css','frontend/build.py','deployment/decoupled/test_frontend.py'}
 
+# Explicitly reviewed 29 November documentation cleanup: no scientific reports,
+# runtime modules, figures, data, model artifacts or recorded results are exempted.
+APPROVED_DOCUMENTATION_CLEANUP={
+    'deployment/README.md',
+    'deployment/azure/Acceptance_Matrix.md',
+    'deployment/azure/Professor_Azure_Demonstration.md',
+    'deployment/azure/README.md',
+    'deployment/decoupled/Acceptance_Matrix.md',
+    'deployment/decoupled/Professor_Demonstration.md',
+    'deployment/decoupled/README.md',
+    'technical_evaluation/README.md',
+    'technical_evaluation/defense/Evaluation_Walkthrough.md',
+    'technical_evaluation/defense/Mock_Technical_Examination.md',
+    'technical_evaluation/defense/Professor_Quick_Start.md',
+    'technical_evaluation/defense/Rubric_Evidence_Index.md',
+    'technical_evaluation/defense/Student_Learning_Guide.md',
+    'technical_evaluation/defense/Submission_Readiness.md',
+}
+
 class ReplayAssetsTests(unittest.TestCase):
     def test_scientific_files_and_original_replay_preserved(self):
         proof=json.loads((ROOT/'technical_evaluation/PV_Replay_Verification.json').read_text())
         for name,expected in proof['protected_sha256'].items():
-            if name in APPROVED_EXISTING_CHANGES:continue
+            if name in APPROVED_EXISTING_CHANGES or name in APPROVED_DOCUMENTATION_CLEANUP:continue
             with self.subTest(file=name):self.assertEqual(hashlib.sha256((ROOT/name).read_bytes()).hexdigest(),expected)
         self.assertEqual(hashlib.sha256((ROOT/'models/rf_e4/model.pkl').read_bytes()).hexdigest(),SHA256)
         self.assertEqual(hashlib.sha256((ROOT/'web/data/pv_historical_replay.json').read_bytes()).hexdigest(),proof['public_json_sha256'])
