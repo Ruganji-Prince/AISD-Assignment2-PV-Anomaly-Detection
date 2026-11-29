@@ -4,7 +4,7 @@ const assert=require('node:assert/strict');const fs=require('node:fs');const pat
 const root=path.resolve(__dirname,'../..'),base=process.env.PV_APP_URL||'http://127.0.0.1:8080',api=process.env.PV_API_URL||'http://127.0.0.1:8787';
 const output=process.env.PV_EVIDENCE_DIR;if(!output)throw new Error('Fresh PV_EVIDENCE_DIR required.');
 const data=JSON.parse(fs.readFileSync(path.join(root,'web/data/pv_historical_replay.json')));
-const proof=JSON.parse(fs.readFileSync(path.join(root,'technical_evaluation/PV_Replay_Verification.json')));
+const proof=JSON.parse(fs.readFileSync(path.join(root,'reports/evaluation/PV_Replay_Verification.json')));
 const cases=JSON.parse(fs.readFileSync(path.join(root,'deployment/example_cases.json')));
 const keys=['vdc1','vdc2','idc1','idc2'],sha=proof.model_sha256;
 const labels=['Normal','Short Circuit','Resistive Degradation','Open Circuit','Natural Building Shade'];

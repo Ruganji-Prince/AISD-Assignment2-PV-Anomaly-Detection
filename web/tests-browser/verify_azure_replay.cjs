@@ -2,7 +2,7 @@
 const{chromium}=require('playwright');const fs=require('node:fs');const path=require('node:path');const assert=require('node:assert/strict');
 const root=path.resolve(__dirname,'../..'),base=process.env.PV_APP_URL||'http://127.0.0.1:8080',api='https://pv-anomaly-detection.wittygrass-37610045.francecentral.azurecontainerapps.io';
 const output=process.env.PV_EVIDENCE_DIR;if(!output)throw new Error('PV_EVIDENCE_DIR required');
-const cases=JSON.parse(fs.readFileSync(path.join(root,'deployment/example_cases.json'))),proof=JSON.parse(fs.readFileSync(path.join(root,'technical_evaluation/PV_Replay_Verification.json'))),data=JSON.parse(fs.readFileSync(path.join(root,'web/data/pv_historical_replay.json')));
+const cases=JSON.parse(fs.readFileSync(path.join(root,'deployment/example_cases.json'))),proof=JSON.parse(fs.readFileSync(path.join(root,'reports/evaluation/PV_Replay_Verification.json'))),data=JSON.parse(fs.readFileSync(path.join(root,'web/data/pv_historical_replay.json')));
 const labels=['Normal','Short Circuit','Resistive Degradation','Open Circuit','Natural Building Shade'],keys=['vdc1','vdc2','idc1','idc2'];
 const pause=ms=>new Promise(r=>setTimeout(r,ms));
 async function until(fn,limit=15000){const deadline=Date.now()+limit;while(Date.now()<deadline){if(await fn())return;await pause(25);}throw new Error('Live browser condition timed out.');}

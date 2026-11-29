@@ -17,7 +17,7 @@ At this historical checkpoint, backend source was cf295ed02ce909001f67e7d0199805
 
 ## Local reproduction
 
-Install the pinned existing `technical_evaluation/requirements.txt` into a Python environment. No retraining is required. From the repository root:
+Install the pinned existing `reports/evaluation/requirements.txt` into a Python environment. No retraining is required. From the repository root:
 
 ```sh
 python -m uvicorn web.azure_app:app --host 127.0.0.1 --port 8765
@@ -28,8 +28,8 @@ python -m http.server 8080 --bind 127.0.0.1 --directory .local-preview/.vercel/o
 Use a fresh, ignored/external build directory; the builder intentionally rejects an existing output directory. Open http://127.0.0.1:8080. The CLI examples above do not change production.
 
 ```sh
-python -B -m unittest technical_evaluation.tests
-python -B -m unittest technical_evaluation.refinement.tests
+python -B -m unittest reports.evaluation.tests
+python -B -m unittest reports.evaluation.refinement.tests
 python -B -m unittest discover -s tests
 python -B -m unittest discover -s web/tests
 python -B -m unittest deployment.azure.test_context deployment.azure.test_deployment deployment.decoupled.test_backend deployment.decoupled.test_frontend

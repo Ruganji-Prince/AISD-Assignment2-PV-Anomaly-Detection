@@ -118,7 +118,7 @@ The following intervals are the observed TRAIN P5–P95 marginal ranges, rounded
 | 3 — Open circuit | 1,204 | 1.6395–266.8979 | 2.1527–273.0028 | 0.1015–9.1426 | 0.0432–9.0932 |
 | 4 — Natural building shade | 153,199 | 258.3207–320.4700 | 242.9450–348.6480 | 0.4538–7.2223 | 0.0994–6.1335 |
 
-[Complete class statistics and joint-pattern analysis](technical_evaluation/PV_Class_Measurement_Ranges.md) | [Full-precision CSV](technical_evaluation/PV_Class_Measurement_Ranges.csv) | [Deterministic analysis script](technical_evaluation/class_measurement_ranges.py)
+[Complete class statistics and joint-pattern analysis](reports/evaluation/PV_Class_Measurement_Ranges.md) | [Full-precision CSV](reports/evaluation/PV_Class_Measurement_Ranges.csv) | [Deterministic analysis script](reports/evaluation/class_measurement_ranges.py)
 
 ## Web application and inference modes
 
@@ -129,7 +129,7 @@ The four-step interface covers PV Measurements, PV Scenarios, Graphical Analysis
 
 The full selected TRAIN pool has 137/150 agreements (91.33%) and 13 retained disagreements. This is **selected TRAIN-subset agreement, not independent accuracy**. Replay is reordered historical data, not a live sensor stream or continuous chronological recording. The five original TEST-derived reference fixtures establish serving parity only. Synthetic scenario inputs are illustrative and can disagree with the returned class; no desired prediction is substituted. Class 4 remains environmental shade. No calibrated confidence percentage or confirmed physical diagnosis is supplied.
 
-[Web setup and interface documentation](web/README.md) | [Replay selection method](technical_evaluation/PV_Replay_Selection_Method.md) | [Replay provenance](technical_evaluation/PV_Replay_Verification.json) | [Five original reference cases](deployment/example_cases.json)
+[Web setup and interface documentation](web/README.md) | [Replay selection method](reports/evaluation/PV_Replay_Selection_Method.md) | [Replay provenance](reports/evaluation/PV_Replay_Verification.json) | [Five original reference cases](deployment/example_cases.json)
 
 ## Installation and reproducibility
 
@@ -139,7 +139,7 @@ Run from repository root with Python 3.14.10, Git and Node available. Original t
 python -m venv .venv
 # Activate the environment: Windows PowerShell .\.venv\Scripts\Activate.ps1
 # Linux/macOS: source .venv/bin/activate
-python -m pip install -r technical_evaluation/requirements.txt
+python -m pip install -r reports/evaluation/requirements.txt
 python -B -m src.inference.cli --input deployment/example_input.json
 python -m uvicorn web.app:app --host 127.0.0.1 --port 8000
 ```
@@ -152,12 +152,20 @@ python -m frontend.build --output .cache/static-release/.vercel/output --manifes
 
 The build includes exactly eleven allowlisted files, including the curated replay fixture. It defaults to the approved Azure API; arbitrary preview origins require explicit CORS approval. Source builds remain fail-closed. Full preprocessing execution rewrites notebook outputs and receipts and should run only in a disposable clone, not over approved scientific artifacts.
 
-[Detailed environment and reproduction guide](technical_evaluation/Reproduction_Guide.md) | [Preprocessing reproduction](phase2_implementation/Reproduction_Guide.md) | [Runtime lock](web/requirements.lock)
+The scientific reproduction package is organized under `reports/evaluation/`, alongside its reports and evidence. Application code remains in `src/`, `web/` and `frontend/`; the production runtime does not import the evaluation package. Historical receipts retain their original paths, resolved by the documented relocation checker.
+
+```sh
+python -B -m reports.evaluation.relocation
+python -B -m reports.evaluation.class_measurement_ranges --check
+python -B -m reports.evaluation.prepare_pv_replay --check --tests
+```
+
+[Detailed environment and reproduction guide](reports/evaluation/Reproduction_Guide.md) | [Preprocessing reproduction](phase2_implementation/Reproduction_Guide.md) | [Runtime lock](web/requirements.lock)
 
 ## Testing and deployment
 
 ```sh
-python -B -m unittest technical_evaluation.tests technical_evaluation.refinement.tests deployment.azure.test_context deployment.azure.test_deployment deployment.decoupled.test_backend deployment.decoupled.test_frontend
+python -B -m unittest reports.evaluation.tests reports.evaluation.refinement.tests deployment.azure.test_context deployment.azure.test_deployment deployment.decoupled.test_backend deployment.decoupled.test_frontend
 python -B -m unittest discover -s web/tests
 python -B -m unittest discover -s tests
 node --test web/tests-browser/replay.test.mjs
@@ -179,6 +187,6 @@ Azure scales to zero. A historical zero-to-running request took 56.94 seconds; s
 - [Phase 1 strategy and audit evidence](phase1_strategy/Supporting_Evidence_Index.md).
 - [Assignment 3 preprocessing report](phase2_implementation/reports/Assignment3_Phase2.pdf), [strategy versus implementation](phase2_implementation/compliance/Strategy_vs_Reality.md) and [reproduction guide](phase2_implementation/Reproduction_Guide.md).
 - [Model-selection report and methodological references](reports/Model_Selection_and_Deployment.md), [recovery manifest](reports/Recovery_Manifest.json) and [historical methodology disclosure](phase2_implementation/stage3/Methodology_Disclosure.md).
-- [Technical evaluation report](technical_evaluation/Technical_Evaluation_Report.md) and [limitations](technical_evaluation/Limitations_and_Risks.md). These are dated scientific/engineering records, not statements of the current deployment state.
+- [Technical evaluation report](reports/evaluation/Technical_Evaluation_Report.md) and [limitations](reports/evaluation/Limitations_and_Risks.md). These are dated scientific/engineering records, not statements of the current deployment state.
 
 Original authorship, source attribution, citations and Git history remain intact. The protected submission tag `submission-ready-20261124` remains unchanged. Dated historical deployment IDs and verification receipts are preserved as provenance, not presented as current production identifiers.

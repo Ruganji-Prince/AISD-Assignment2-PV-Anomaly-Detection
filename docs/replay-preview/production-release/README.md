@@ -21,7 +21,7 @@ Direct API promotion of the preview returned 422 without changing production. Th
 
 [Azure read-back](Azure_Unchanged.json) confirms identical configuration and template, including all seven origins, immutable image, resource limits and revision `pv-anomaly-detection--cors-replay-20261128`. No Azure mutation, new resource, capacity increase, model fitting or scientific-result change occurred.
 
-[Protected-file integrity](Integrity.json) confirms 604 protected files and the original submission tag unchanged. Original RF E4 SHA-256: `55b0e94d86f548b14444182de977f521e4ab79e7d92b339190b45ed23bd5ccdb`. The raw data, frozen split, approved PDF and prior evaluation evidence are preserved. [TRAIN class ranges](../../../technical_evaluation/PV_Class_Measurement_Ranges.md), [full-precision CSV](../../../technical_evaluation/PV_Class_Measurement_Ranges.csv), [web documentation](../../../web/README.md).
+[Protected-file integrity](Integrity.json) confirms 604 protected files and the original submission tag unchanged. Original RF E4 SHA-256: `55b0e94d86f548b14444182de977f521e4ab79e7d92b339190b45ed23bd5ccdb`. The raw data, frozen split, approved PDF and prior evaluation evidence are preserved. [TRAIN class ranges](../../../reports/evaluation/PV_Class_Measurement_Ranges.md), [full-precision CSV](../../../reports/evaluation/PV_Class_Measurement_Ranges.csv), [web documentation](../../../web/README.md).
 
 ## Screenshots
 

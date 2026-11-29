@@ -121,7 +121,7 @@ def main():
             checks.append(label)
         assert request("/api/predict", raw=b'{"vdc1":1,"vdc1":2}')[0] == 422
         assert request("/api/predict", raw=b"x" * 2049)[0] == 413
-        reference = (ROOT / "technical_evaluation/refinement/fixtures/runtime_probability_reference.json").read_text(encoding="utf8")
+        reference = (ROOT / "reports/evaluation/refinement/fixtures/runtime_probability_reference.json").read_text(encoding="utf8")
         code = "import json,sys,numpy as np,pandas as pd;from src.inference.cli import load_model,CHANNELS;d=json.load(sys.stdin);m=load_model();p=m.pipeline.predict_proba(pd.DataFrame(d['X'],columns=CHANNELS));q=np.array(d['probabilities']);np.testing.assert_allclose(p,q,rtol=0,atol=1e-12);print(json.dumps({'N':len(p),'max_probability_difference':float(abs(p-q).max())}))"
         parity = json.loads(command("docker", "exec", "-i", name, "python", "-B", "-c", code,
                                    input=reference.encode()))

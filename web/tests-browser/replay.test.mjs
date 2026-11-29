@@ -18,7 +18,7 @@ function fixture(extra={}){
 }
 test('real replay validates all150 including all13 recorded disagreements',()=>{
  assert.equal(validateReplay(data),data);
- const proof=JSON.parse(fs.readFileSync(new URL('../../technical_evaluation/PV_Replay_Verification.json',import.meta.url)));
+ const proof=JSON.parse(fs.readFileSync(new URL('../../reports/evaluation/PV_Replay_Verification.json',import.meta.url)));
  assert.equal(proof.observations.filter(r=>!r.agrees_with_source).length,13);
  data.observations.forEach((r,i)=>{assert.equal(r.source_class,proof.observations[i].ground_truth_class);for(const k of ['vdc1','vdc2','idc1','idc2'])assert.equal(r.measurements[k],proof.observations[i][k]);});
 });

@@ -11,7 +11,7 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output",type=Path,required=True);args=parser.parse_args()
     if args.output.exists():raise ValueError("Use a fresh probe file")
-    raw=(ROOT/"technical_evaluation/refinement/fixtures/runtime_probability_reference.json").read_bytes()
+    raw=(ROOT/"reports/evaluation/refinement/fixtures/runtime_probability_reference.json").read_bytes()
     encoded=base64.b64encode(zlib.compress(raw)).decode()
     chunks="\n".join(repr(encoded[i:i+1500]) for i in range(0,len(encoded),1500))
     code="python -B - <<'PV_AZURE_CHECK'\nimport json,base64,zlib,hashlib,platform\nimport numpy as np,pandas as pd\nfrom src.inference.cli import load_model,CHANNELS,MODEL\nencoded=(\n"+chunks+"\n)\n"
