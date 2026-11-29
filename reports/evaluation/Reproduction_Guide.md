@@ -41,7 +41,7 @@ For exact original LR/LightGBM reproduction, supply a trusted locally preserved 
 python -B -m reports.evaluation.audit --run --private-cache PATH_TO_TRUSTED_ORIGINAL_CACHE
 ```
 
-The code verifies recorded SHA256 before unpickling original cached objects. Private cache paths/credentials are not committed. With no cache, the public run compares Dummy baselines and original RF; it does not pretend to reproduce unavailable original LR/LightGBM objects. Existing published archive-comparison evidence remains in the initial published commit; a subsequent public-only run writes a reduced fresh comparison receipt. Preserve a run-specific copy if comparing multiple runs. No experiment retrains or serializes the deployed original model. New heavy binaries/arrays stay under ignored `.cache/technical_evaluation`.
+The code verifies recorded SHA256 before unpickling original cached objects. Private cache paths/credentials are not committed. With no cache, the public run compares Dummy baselines and original RF; it does not pretend to reproduce unavailable original LR/LightGBM objects. Existing published archive-comparison evidence remains in the initial published commit; a subsequent public-only run writes a reduced fresh comparison receipt. Preserve a run-specific copy if comparing multiple runs. No experiment retrains or serializes the deployed original model. New heavy binaries/arrays stay under ignored `.cache/evaluation`.
 
 Preprocessing reproduction overwrites the executed notebook and execution receipt in the checkout where it runs. Use a disposable clone to preserve approved bytes:
 

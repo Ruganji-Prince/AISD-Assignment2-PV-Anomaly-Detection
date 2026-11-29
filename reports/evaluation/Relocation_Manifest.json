@@ -4047,7 +4047,7 @@
       "old_path": "technical_evaluation/Reproduction_Guide.md",
       "new_path": "reports/evaluation/Reproduction_Guide.md",
       "before_sha256": "6b84c19af6d2dfc028bc5aa7ded73f1cae6f56b306a50da8afe4aaae497ac3b0",
-      "after_sha256": "f3fca6c1272d4a05808a90b9d9b2de83cb057fa437b5df8d6ddc30f24880e604",
+      "after_sha256": "32b48af76945af0683c3e94ac74ad8533ec92ca7023431964d58310aa40ee9c8",
       "bytes_unchanged": false,
       "reason": "Relocated self-contained scientific evidence and reproducibility package"
     },
@@ -5523,7 +5523,7 @@
     },
     {
       "path": ".github/workflows/evaluation-verification.yml",
-      "sha256": "98e8838a20473eff52b6bd3fa65054c3112e803f6b86d535177b894d20c8c112"
+      "sha256": "181e24253cf096a5f6a8f047591cb00822002a5753ef534bb96bd006d8c86fb1"
     }
   ]
 }

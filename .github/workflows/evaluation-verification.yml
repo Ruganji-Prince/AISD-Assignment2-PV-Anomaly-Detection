@@ -40,6 +40,7 @@ jobs:
           import hashlib, json, re, subprocess, tempfile
           from pathlib import Path
           from frontend.build import build
+          from unittest.mock import patch
           assert not Path('technical_evaluation').exists()
           links = 0
           for filename in subprocess.check_output(['git', 'ls-files', '*.md'], text=True).splitlines():
@@ -52,7 +53,13 @@ jobs:
                   links += 1
           expected = json.loads(Path('docs/replay-preview/production-release/Static_Parity.json').read_text())['files']
           with tempfile.TemporaryDirectory() as folder:
-              result = build(Path(folder) / 'output')
+              # Production was built on Windows. Reproduce its text-write newline
+              # policy; explicit LF writes and copied assets remain unchanged.
+              write_text = Path.write_text
+              def windows_write(path, data, encoding=None, errors=None, newline=None):
+                  return write_text(path, data, encoding=encoding, errors=errors, newline='\r\n' if newline is None else newline)
+              with patch.object(Path, 'write_text', windows_write):
+                  result = build(Path(folder) / 'output')
               actual = {('/' if r['path'] == 'static/index.html' else '/' + r['path'].removeprefix('static/')): r['sha256'] for r in result['files'] if r['path'].startswith('static/')}
               assert len(result['files']) == 11
               for row in expected:
