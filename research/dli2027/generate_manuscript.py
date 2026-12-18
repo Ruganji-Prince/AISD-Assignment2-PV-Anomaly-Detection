@@ -56,16 +56,23 @@ rows = [row([f, fmt(tm[f]["test"]["macro_f1"]),
              *[f'{r:.3f}' for r in tm[f]["test"]["class_recall"]]])
         for f in families]
 class_table = table("lrrrrrr", ["Model","F1","0","1","2","3","4"], rows,
-    "Retrospective TEST macro-F1 and per-class recall (0 normal, 1 short, 2 degradation, 3 open, 4 shade). Previously inspected TEST.", "tab:test").replace(r"\begin{table}[tb]",r"\begin{table*}[t]").replace(r"\end{table}",r"\end{table*}")
+    "Retrospective TEST macro-F1 and per-class recall (0 normal, 1 short, 2 degradation, 3 open, 4 shade). Previously inspected TEST.", "tab:test").replace(r"\centering", r"\centering\setlength{\tabcolsep}{3.5pt}")
 rows = [row([i, *[fmt(tm[f]["test"]["class_f1"][i]) for f in families]]) for i in range(5)]
 f1_table = table("lrrrrrr", ["Class", "LR", "RF", "LGBM", "ANN", "CNN", "Ada"], rows,
-    "Per-class F1-score on retrospective TEST. Classes 0 and 4 remain nonhardware.", "tab:classf1").replace(r"\begin{table}[tb]",r"\begin{table*}[t]").replace(r"\end{table}",r"\end{table*}")
+    "Per-class F1-score on retrospective TEST. Classes 0 and 4 remain nonhardware.", "tab:classf1").replace(r"\centering", r"\centering\setlength{\tabcolsep}{3.5pt}")
+rows = [row([f, *[fmt(x) for x in vm[f]["validation"]["class_recall"][1:4]],
+             "Yes" if f in freeze["eligible"] else "No",
+             "Yes" if f in freeze["eligible"] and tm[f]["benchmark"]["p95_ms"] <= 10 and tm[f]["benchmark"]["size_MiB"] <= 10 else "No"])
+        for f in families]
+eligibility_table = table("lrrrrr", ["Model", "Short", "Degr.", "Open", "Pred.", "Joint"], rows,
+    "Block-13 hardware subtype recall. Pred. denotes predictive eligibility; Joint denotes predictive eligibility plus both resource budgets.", "tab:eligibility")
 rows = [row([f, f'{vm[f]["threshold_validation"]["threshold"]:.6f}',
              fmt(vm[f]["threshold_validation"]["hardware_recall"]),
+             fmt(vm[f]["threshold_validation"]["fpr"]),
              fmt(tm[f]["test_alert"]["hardware_recall"]),
              fmt(tm[f]["test_alert"]["fpr"])]) for f in families]
-alert_table = table("lrrrr", ["Model","Thr.","B14 R","TEST R","FPR"], rows,
-    "Frozen block-14 thresholds, validation alert recall and retrospective TEST hardware recall and nonhardware FPR. Thresholds shown rounded.", "tab:alerts")
+alert_table = table("lrrrrr", ["Model","Thr.","B14 R","FPR","TEST R","FPR"], rows,
+    "Frozen block-14 alert thresholds, hardware recall (R) and nonhardware false-positive rate (FPR) on block 14 and retrospective TEST. Thresholds shown rounded.", "tab:alerts").replace(r"\centering", r"\centering\setlength{\tabcolsep}{2.5pt}")
 cm = test["confusion"]
 conf_table = table("rrrrrr", ["True","0","1","2","3","4"],
     [row([i, *values]) for i, values in enumerate(cm)],
@@ -121,11 +128,11 @@ resource_eligible = [f for f in qualifiers if tm[f]["benchmark"]["p95_ms"] <= 10
 resource_selected = max(resource_eligible, key=lambda f: vm[f]["validation"]["macro_f1"]) if resource_eligible else None
 resource_text = ("The predictive and resource criteria were satisfied by " + (" and ".join(resource_eligible) if len(resource_eligible) <= 2 else ", ".join(resource_eligible)) + ". The highest validation macro-F1 among those was " + resource_selected + "."
                  if resource_eligible else "No model met both resource targets and the predictive criteria.")
-results = "\n".join([result_table, "\n".join(plot), "\n".join(resource), class_table, f1_table, alert_table, conf_table,
+results = "\n".join([result_table, eligibility_table, "\n".join(plot), "\n".join(resource), class_table, f1_table, alert_table, conf_table,
     r"Table~\ref{tab:controlled} and Figure~\ref{fig:validation} give the model-selection evidence. "
     + selection_text + f" Its block-13 macro-F1 was {val['macro_f1']:.4f}, "
     + f"and retrospective TEST macro-F1 was {test['macro_f1']:.4f}. "
-    + r"Tables~\ref{tab:test} and \ref{tab:classf1} expose subtype recall and F1 differences, including failure modes concealed by aggregate metrics. "
+    + r"Table~\ref{tab:eligibility} shows that aggregate hardware recall alone can conceal subtype errors. Tables~\ref{tab:test} and \ref{tab:classf1} give retrospective subtype performance. "
     + rf"Table~\ref{{tab:confusion}} records {cm[0][4]:,} normal rows classified as shade and "
     + rf"{cm[1][2]:,} short-circuit rows classified as degradation by {representative}. "
     + f"Open-circuit recall was {test['class_recall'][3]:.4f}. "
@@ -136,7 +143,7 @@ results = "\n".join([result_table, "\n".join(plot), "\n".join(resource), class_t
     + f"Despite LR's high hardware sensitivity, its normal recall on block 13 was {vm['LR']['validation']['class_recall'][0]:.4f}. "
     + f"LightGBM short-circuit recall on block 13 was {vm['LightGBM']['validation']['class_recall'][1]:.4f}. "
     + f"On retrospective TEST, the ANN assigned {tm['ANN']['test']['confusion'][0][4]:,} normal observations to shade, whereas the CNN assigned {tm['CNN']['test']['confusion'][0][4]:,}. "
-    + "LightGBM and AdaBoost assigned 715 and 663 short-circuit rows to degradation, respectively. LR's frozen alert cutoff reduced TEST hardware alert recall to 0.1879 under the FPR constraint. These errors involve different operational decisions from missed equipment alerts."])
+    + f"LightGBM and AdaBoost assigned {tm['LightGBM']['test']['confusion'][1][2]} and {tm['AdaBoost']['test']['confusion'][1][2]} short-circuit rows to degradation, respectively. LR's frozen alert cutoff yielded TEST hardware alert recall of {tm['LR']['test_alert']['hardware_recall']:.4f}. These errors involve different operational decisions from missed equipment alerts."])
 fast = min(families, key=lambda f: tm[f]["benchmark"]["p95_ms"])
 compute = (f"{fast} yielded the lowest measured p95 in Figure~\\ref{{fig:resource}} ({tm[fast]['benchmark']['p95_ms']:.2f} ms). "
            + f"{representative} measured {bench['p95_ms']:.2f} ms p95 and {bench['size_MiB']:.4f} MiB. "
