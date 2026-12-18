@@ -1,0 +1,132 @@
+%%%% dli27.tex
+%%%% Paper template for the Deep Learning Indaba 2027 (DLI27) research track.
+%%%% Accepted papers are published with IJCAI, so this template uses the
+%%%% official IJCAI--27 style (ijcai27.sty + named.bst) without modification.
+
+%%%% HOW TO USE THIS FILE
+%%%%   1. Keep all files of this folder together (or upload the whole folder
+%%%%      to Overleaf). Compile with: pdflatex -> bibtex -> pdflatex -> pdflatex
+%%%%   2. Fill in every place marked  TODO.
+%%%%   3. While under review leave  \camerareadyfalse  (anonymous, line numbers).
+%%%%      After acceptance switch to  \camerareadytrue  (authors, no line numbers).
+%%%%   4. Delete the guidance text in the body as you write your own content.
+%%%%
+%%%% WHAT YOU MUST NOT DO (papers that break the format can be rejected)
+%%%%   - Do not edit ijcai27.sty or named.bst.
+%%%%   - Do not change margins, column sizes, font sizes or line spacing
+%%%%     (no \vspace{-...}, \small/\tiny around equations, geometry package...).
+%%%%   - Do not remove or edit the \pdfinfo block below.
+
+\typeout{DLI27 Paper Template (IJCAI--27 format)}
+
+\documentclass{article}
+\pdfpagewidth=8.5in
+\pdfpageheight=11in
+
+% Official IJCAI--27 style. Do not modify this file.
+\usepackage{ijcai27}
+
+% Packages included in the official IJCAI--27 template.
+\usepackage{times}
+\usepackage{soul}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\usepackage[utf8]{inputenc}
+\usepackage[small]{caption}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{amsthm}
+\usepackage{booktabs}
+\usepackage{algorithm}
+\usepackage{algorithmic}
+\usepackage[switch]{lineno}
+
+% Add your own packages here (e.g. amssymb, multirow, xcolor).
+% Avoid any package that changes the page layout or fonts.
+
+\usepackage{xcolor}
+\urlstyle{same}
+
+% =====================================================================
+%  SUBMISSION MODE SWITCH
+%  \camerareadyfalse : anonymous version for review (with line numbers)
+%  \camerareadytrue  : final version after acceptance (authors shown)
+% =====================================================================
+\newif\ifcameraready
+\camerareadyfalse
+% \camerareadytrue
+
+\ifcameraready\else
+  \linenumbers % Line numbers are required for review and forbidden in the final version.
+\fi
+
+% Theorem-like environments. Numbering must be global (Theorem 1, 2, ...),
+% not per section. Do not change their styling.
+\newtheorem{example}{Example}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newtheorem{definition}{Definition}
+
+% Your own macros go here, for example:
+% \newcommand{\R}{\mathbb{R}}
+
+% Following comment is from ijcai97-submit.tex:
+% The preparation of these files was supported by Schlumberger Palo Alto
+% Research, AT\&T Bell Laboratories, and Morgan Kaufmann Publishers.
+% Shirley Jowell, of Morgan Kaufmann Publishers, and Peter F.
+% Patel-Schneider, of AT\&T Bell Laboratories collaborated on their
+% preparation.
+
+% These instructions can be modified and used in other conferences as long
+% as credit to the authors and supporting agencies is retained, this notice
+% is not changed, and further modification or reuse is not restricted.
+% Neither Shirley Jowell nor Peter F. Patel-Schneider can be listed as
+% contacts for providing assistance without their prior permission.
+
+% PDF Info Is REQUIRED.
+% Please leave this \pdfinfo block untouched both for the submission and
+% Camera Ready Copy. Do not include Title and Author information in the pdfinfo section
+\pdfinfo{
+/TemplateVersion (IJCAI.2027.0)
+}
+
+% =====================================================================
+%  TITLE  (use Title Case: capitalise the main words)
+% =====================================================================
+\title{Six-Model Photovoltaic Operating-State Classification from Four Electrical Measurements}
+
+% =====================================================================
+%  AUTHORS
+%  Review version: authors are hidden automatically. Fill in the
+%  camera-ready block now so it is ready after acceptance.
+%
+%  Rules for the camera-ready block:
+%   - Put \and after each author, \And after the second-to-last author,
+%     and \\ after the last author.
+%   - Map authors to affiliations with numbers: Name$^{1,2}$.
+%   - End every affiliation line with \\ (including the last one).
+%   - Emails are optional; give all authors' emails or only the contact
+%     author(s). Same-domain emails can be grouped: \{ana, kofi\}@uni.ac.za
+%   - You may not add authors who were not declared at submission time.
+%   - For a single author, simply write: Name \affiliations Affiliation \emails email
+% =====================================================================
+\ifcameraready
+\author{
+First Author$^1$\and
+Second Author$^2$\And
+Third Author$^{1,2}$\\
+\affiliations
+$^1$First Affiliation, City, Country\\
+$^2$Second Affiliation, City, Country\\
+\emails
+\{first, third\}@example.ac.za,
+second@example.org
+}  % TODO
+\else
+\author{
+Anonymous Submission
+}
+\fi
+
