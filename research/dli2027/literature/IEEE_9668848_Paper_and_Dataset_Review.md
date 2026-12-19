@@ -1,0 +1,5 @@
+# IEEE record 9668848 access and dataset assessment
+
+Exact requested IEEE Xplore identifier and URL: https://ieeexplore.ieee.org/stamp/stamp.jsp?arnumber=9668848 . The stamp endpoint was inaccessible, document page returned a JavaScript verification page, and abstract endpoint was inaccessible. Indexed searches for the exact identifier did not identify a reliable bibliographic match. A search of the available workspace and attachment filenames did not locate a matching PDF.
+
+Title, authors, date, DOI, venue, input features, model architecture, dataset, timestamps, classes, units, experimental procedure, metrics, license and availability cannot currently be established. No alternate IEEE paper is attributed to this identifier. No dataset reuse or external validation is attempted. Obtain the exact paper PDF from the supervisor/library to complete these fields and check compatibility before any separate data collection or training. Continue using the verified original Brazilian source dataset.

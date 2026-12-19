@@ -1,0 +1,544 @@
+%%%% dli27.tex
+%%%% Paper template for the Deep Learning Indaba 2027 (DLI27) research track.
+%%%% Accepted papers are published with IJCAI, so this template uses the
+%%%% official IJCAI--27 style (ijcai27.sty + named.bst) without modification.
+
+%%%% HOW TO USE THIS FILE
+%%%%   1. Keep all files of this folder together (or upload the whole folder
+%%%%      to Overleaf). Compile with: pdflatex -> bibtex -> pdflatex -> pdflatex
+%%%%   2. Fill in every place marked  TODO.
+%%%%   3. While under review leave  \camerareadyfalse  (anonymous, line numbers).
+%%%%      After acceptance switch to  \camerareadytrue  (authors, no line numbers).
+%%%%   4. Delete the guidance text in the body as you write your own content.
+%%%%
+%%%% WHAT YOU MUST NOT DO (papers that break the format can be rejected)
+%%%%   - Do not edit ijcai27.sty or named.bst.
+%%%%   - Do not change margins, column sizes, font sizes or line spacing
+%%%%     (no \vspace{-...}, \small/\tiny around equations, geometry package...).
+%%%%   - Do not remove or edit the \pdfinfo block below.
+
+\typeout{DLI27 Paper Template (IJCAI--27 format)}
+
+\documentclass{article}
+\pdfpagewidth=8.5in
+\pdfpageheight=11in
+
+% Official IJCAI--27 style. Do not modify this file.
+\usepackage{ijcai27}
+
+% Packages included in the official IJCAI--27 template.
+\usepackage{times}
+\usepackage{soul}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\usepackage[utf8]{inputenc}
+\usepackage[small]{caption}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{amsthm}
+\usepackage{booktabs}
+\usepackage{algorithm}
+\usepackage{algorithmic}
+\usepackage[switch]{lineno}
+
+% Add your own packages here (e.g. amssymb, multirow, xcolor).
+% Avoid any package that changes the page layout or fonts.
+
+\usepackage{xcolor}
+\urlstyle{same}
+
+% =====================================================================
+%  SUBMISSION MODE SWITCH
+%  \camerareadyfalse : anonymous version for review (with line numbers)
+%  \camerareadytrue  : final version after acceptance (authors shown)
+% =====================================================================
+\newif\ifcameraready
+\camerareadyfalse
+% \camerareadytrue
+
+\ifcameraready\else
+  \linenumbers % Line numbers are required for review and forbidden in the final version.
+\fi
+
+% Theorem-like environments. Numbering must be global (Theorem 1, 2, ...),
+% not per section. Do not change their styling.
+\newtheorem{example}{Example}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newtheorem{definition}{Definition}
+
+% Your own macros go here, for example:
+% \newcommand{\R}{\mathbb{R}}
+
+% Following comment is from ijcai97-submit.tex:
+% The preparation of these files was supported by Schlumberger Palo Alto
+% Research, AT\&T Bell Laboratories, and Morgan Kaufmann Publishers.
+% Shirley Jowell, of Morgan Kaufmann Publishers, and Peter F.
+% Patel-Schneider, of AT\&T Bell Laboratories collaborated on their
+% preparation.
+
+% These instructions can be modified and used in other conferences as long
+% as credit to the authors and supporting agencies is retained, this notice
+% is not changed, and further modification or reuse is not restricted.
+% Neither Shirley Jowell nor Peter F. Patel-Schneider can be listed as
+% contacts for providing assistance without their prior permission.
+
+% PDF Info Is REQUIRED.
+% Please leave this \pdfinfo block untouched both for the submission and
+% Camera Ready Copy. Do not include Title and Author information in the pdfinfo section
+\pdfinfo{
+/TemplateVersion (IJCAI.2027.0)
+}
+
+% =====================================================================
+%  TITLE  (use Title Case: capitalise the main words)
+% =====================================================================
+\title{Six-Model Photovoltaic Operating-State Classification from Four Electrical Measurements}
+
+% =====================================================================
+%  AUTHORS
+%  Review version: authors are hidden automatically. Fill in the
+%  camera-ready block now so it is ready after acceptance.
+%
+%  Rules for the camera-ready block:
+%   - Put \and after each author, \And after the second-to-last author,
+%     and \\ after the last author.
+%   - Map authors to affiliations with numbers: Name$^{1,2}$.
+%   - End every affiliation line with \\ (including the last one).
+%   - Emails are optional; give all authors' emails or only the contact
+%     author(s). Same-domain emails can be grouped: \{ana, kofi\}@uni.ac.za
+%   - You may not add authors who were not declared at submission time.
+%   - For a single author, simply write: Name \affiliations Affiliation \emails email
+% =====================================================================
+\ifcameraready
+\author{
+First Author$^1$\and
+Second Author$^2$\And
+Third Author$^{1,2}$\\
+\affiliations
+$^1$First Affiliation, City, Country\\
+$^2$Second Affiliation, City, Country\\
+\emails
+\{first, third\}@example.ac.za,
+second@example.org
+}  % TODO
+\else
+\author{
+Anonymous Submission
+}
+\fi
+
+\begin{document}
+\maketitle
+\begin{abstract}
+Photovoltaic operating-state diagnosis requires identifying rare hardware faults while distinguishing natural shade using limited measurements. Existing studies vary in input modalities and evaluation protocols, complicating comparisons of diagnostic performance and computational cost. We compare six established model families using four electrical predictors from 1,373,798 records at one Brazilian installation. All candidates use frozen source-order partitions, TRAIN-fitted preprocessing, block-13 model selection and separate block-14 hardware-alert thresholds. Random forest achieves the highest validation macro F1-score (0.9641) while satisfying minority hardware recall constraints. The artificial neural network is selected when local latency and serialized size budgets are added, achieving 0.9503 validation macro-F1, 0.679 ms 95th-percentile latency and 0.00246 MiB. Its retrospective TEST macro-F1 is 0.9718. The results distinguish predictive and resource-constrained selection and show class-specific error patterns. Prior TEST exposure and the single installation limit claims of independent field generalization.
+\end{abstract}
+
+\section{Introduction}
+Photovoltaic (PV) operating-state monitoring supports maintenance by identifying electrical faults that reduce energy yield or compromise equipment. String voltage and current provide an accessible monitoring interface, but natural shade also alters the electrical operating point. Distinguishing environmental variation from short circuits, resistive degradation and open circuits is therefore a five-class diagnostic problem.
+
+Hardware faults are rare in the source records. Overall accuracy can conceal missed equipment faults, while adjacent observations from induced events may be dependent. Practical diagnosis also requires evaluating inference cost alongside predictive performance, particularly where monitoring hardware has limited computational resources.
+
+Existing PV studies use imaging, full current--voltage curves, environmental signals and electrical measurements \cite{hijjawi2023,islam2023,lazzaretti2020}. Their input representations, label definitions and evaluation protocols vary. In particular, results from the same Brazilian installation have been reported under staged detection, stratified evaluation and grouped four-class diagnosis \cite{lazzaretti2020,nassreddine2026,farhana2026}. These settings leave open the question of how established classifiers compare when all receive the same four instantaneous electrical measurements, with a common source-order split and explicit minority-fault and computational constraints.
+
+We address this question with six machine-learning (ML) families and distinguish five-class prediction from a binary hardware alert. Our contributions are:
+\begin{enumerate}
+\item A controlled six-model raw-input comparison with TRAIN-fitted preprocessing and source-order validation, identifying random forest as the validation predictive winner.
+\item Class-level error analysis and independently selected block-14 hardware-alert thresholds, with retrospective TEST results and explicit prior-exposure limitations.
+\item A common local inference benchmark and joint predictive/resource selection rule, identifying a compact artificial neural network as the resource-constrained choice.
+\end{enumerate}
+
+\section{Background and Related Work}
+\begin{table*}[t]
+\centering
+\begin{tabular}{p{0.21\textwidth}p{0.29\textwidth}p{0.35\textwidth}}
+\hline
+Work & Input and data source & Task and comparison scope\\
+\hline
+\cite{hijjawi2023,masita2025} & Reviews of image and electrical inspection & Diverse acquisition and defect types\\
+\cite{haddad2025} & PVEL-AD electroluminescence, 36,543 images & Spatial object detection with lightweight YOLO\\
+\cite{ye2025} & PV defect imagery & Field-programmable gate array (FPGA) and ARM acceleration\\
+\cite{thakfan2025} & Thermal and full current--voltage curves, Saudi Arabia & Single and dual input defect recognition\\
+\cite{islam2023} & Literature corpus, 31 studies & Review of electrical and imaging techniques\\
+\cite{lazzaretti2020,nassreddine2026,farhana2026} & Brazilian source installation & Staged, stratified or four-class grouped diagnosis\\
+\hline
+\end{tabular}
+\caption{Related datasets and task distinctions. The reported metrics and platforms vary across studies.}\label{tab:literature}
+\end{table*}
+\subsection{Imaging-Based Photovoltaic Defect Detection}
+Electroluminescence exposes spatial defects, while infrared imaging records temperature patterns. Reviews by Hijjawi et al.\ and Masita et al.\ discuss acquisition and diagnosis approaches \cite{hijjawi2023,masita2025}. Haddad et al.\ evaluate lightweight YOLO detectors and rare-defect augmentation on PVEL-AD electroluminescence images \cite{haddad2025}. The reported YOLOv9s mean average precision (mAP) at 0.5 intersection-over-union is 79.46\%, with 49.96\% at thresholds 0.5--0.95. Object detection includes localization; the corresponding spatial categories and acquisition requirements differ from instantaneous operating-state classification.
+
+\subsection{Electrical and Signal-Based Diagnosis}
+Thakfan and Bin Salamah investigate thermal and full current--voltage curves for defect recognition using single and dual inputs \cite{thakfan2025}. Their Saudi Arabian dataset covers normal operation, dust and partial shade, with reported single-input accuracy and recall above 98\%. The measurements capture complementary information across modalities. Lazzaretti et al.\ use recursive power modeling followed by fault classification at the Brazilian source installation, reporting 92.64\% combined accuracy for the staged task \cite{lazzaretti2020}. Our inputs represent one electrical operating point per record and omit environmental variables at inference.
+
+\subsection{Machine Learning and Deep Learning for PV Faults}
+Islam et al.\ screen 142 records to 31 studies, covering heterogeneous ML and deep-learning methods, datasets and evaluation protocols \cite{islam2023}. Their map identifies Egypt by first-author affiliation; it does not quantify Egyptian experiments or country-specific accuracy. Nassreddine et al.\ report weighted F1 and accuracy under stratified evaluation of a hybrid neural method on the shared Brazilian corpus \cite{nassreddine2026}. Farhana et al.\ report 99.53\% macro-F1 for a four-abnormal-class grouped holdout after removing normal operation \cite{farhana2026}. Chahine investigates tree-based feature optimization for simulated string and ground faults using accuracy and convergence \cite{chahine2025}. The latter tasks differ in label distribution or data generation.
+
+\subsection{Computational Efficiency and Research Gap}
+Ye et al.\ investigate field-programmable gate array (FPGA) and ARM acceleration for real-time PV image inspection \cite{ye2025}. Latency depends on workload, hardware and execution path. Table~\ref{tab:literature} summarizes the datasets and task distinctions. Our study fixes electrical inputs, source-position partitions and evaluation criteria to assess six established model families simultaneously. Limited instrumentation motivates the comparison in resource-constrained settings, including African installations; the present Brazilian dataset provides no African field validation.
+
+\section{Problem Formulation and Dataset}
+Let $\mathbf{x}=(v_{\mathrm{dc},1},v_{\mathrm{dc},2},i_{\mathrm{dc},1},i_{\mathrm{dc},2})^\top$ describe the instantaneous voltages and currents of two strings. Each fitted model $m$ returns five class probabilities $p_{m,k}(\mathbf{x})$, where $k\in\{0,1,2,3,4\}$ and $\sum_k p_{m,k}(\mathbf{x})=1$. Its operating-state prediction is
+\begin{equation}
+\widehat{y}_m(\mathbf{x})=\arg\max_{k\in\{0,\ldots,4\}}p_{m,k}(\mathbf{x}).
+\label{eq:prediction}
+\end{equation}
+The objective is high class-balanced predictive performance with adequate hardware subtype recall under specified resource budgets.
+
+\subsection{Dataset and Measurements}
+The public vector release associated with the 5 kW Brazilian installation contains 1,373,798 aligned observations without usable timestamps \cite{lazzaretti2020}. Labels are normal (0), induced short circuit (1), induced resistive degradation (2), induced open circuit (3) and natural building shade (4). The class supports are 1,162,931, 5,999, 10,371, 6,024 and 188,473, respectively. Each hardware class accounts for less than one percent (Figure~\ref{fig:counts}). Shade belongs to the nonhardware group.
+
+\begin{figure}[tb]
+\centering
+\setlength{\unitlength}{1pt}
+\begin{picture}(224,102)
+\put(0,76){\makebox(35,8)[l]{0}}
+\put(38,76){\rule{123pt}{6pt}}
+\put(169,76){\makebox(0,8)[l]{1162931}}
+\put(0,63){\makebox(35,8)[l]{1}}
+\put(38,63){\rule{31pt}{6pt}}
+\put(169,63){\makebox(0,8)[l]{5999}}
+\put(0,50){\makebox(35,8)[l]{2}}
+\put(38,50){\rule{41pt}{6pt}}
+\put(169,50){\makebox(0,8)[l]{10371}}
+\put(0,37){\makebox(35,8)[l]{3}}
+\put(38,37){\rule{31pt}{6pt}}
+\put(169,37){\makebox(0,8)[l]{6024}}
+\put(0,24){\makebox(35,8)[l]{4}}
+\put(38,24){\rule{91pt}{6pt}}
+\put(169,24){\makebox(0,8)[l]{188473}}
+\put(38,18){\line(1,0){125}}
+\put(38,15){\line(0,1){3}}
+\put(38,5){\makebox(0,8){$10^3$}}
+\put(78,15){\line(0,1){3}}
+\put(78,5){\makebox(0,8){$10^4$}}
+\put(118,15){\line(0,1){3}}
+\put(118,5){\makebox(0,8){$10^5$}}
+\put(158,15){\line(0,1){3}}
+\put(158,5){\makebox(0,8){$10^6$}}
+\put(38,90){\makebox(0,8)[l]{Raw observations}}
+\end{picture}
+\caption{Full released class support on a logarithmic scale. Labels 0--4 correspond to normal, short circuit, degradation, open circuit and shade.}\label{fig:counts}
+\end{figure}
+
+\begin{table}[tb]
+\centering
+\begin{tabular}{lll}
+\hline
+Predictors & Quantity & Unit\\
+\hline
+\texttt{vdc1}, \texttt{vdc2} & Direct-current string voltage & V\\
+\texttt{idc1}, \texttt{idc2} & String current & A\\
+\texttt{irr} & Irradiance & W/m$^2$\\
+\texttt{pvt} & Module temperature & $^\circ$C\\
+\hline
+\end{tabular}
+\caption{The source measurements.}\label{tab:measurements}
+\end{table}
+
+F6 is our study-specific name for the six-feature configuration, comprising all physical predictors in Table~\ref{tab:measurements}. E4 refers to the four-electrical-input configuration (voltage and current of both strings). Irradiance and module temperature are recorded source environmental values. No external meteorological dataset or weather API was integrated. The original RF E4 and all six raw E4 research configurations exclude those two environmental measurements from inference.
+
+\subsection{Frozen Source-Order Split}
+Runs of at least 3,600 source positions below 100 W/m$^2$ irradiance delimit sixteen signal-defined blocks. Source order allows partial control of neighboring-row dependence, but does not identify times or independent acquisition sessions. The frozen TRAIN, reserved validation and TEST ranges contain 1,006,129, 116,977 and 146,461 rows, with 104,231 omitted separator positions. Block 13 alone (32,800 rows) serves model selection, and block 14 alone (33,396 rows) serves hardware threshold selection. The remaining 50,781 positions within validation are unused for those decisions. The original TEST population had previously been inspected. All results there are retrospective.
+
+\begin{figure}[tb]
+\centering
+\setlength{\unitlength}{1pt}
+\begin{picture}(235,129)
+\put(12,115){\makebox(0,8)[l]{Source-position order}}
+\put(12,108){\vector(1,0){207}}
+\put(3,65){\framebox(58,33){\shortstack{TRAIN\\Blocks 1--12\\1,006,129}}}
+\put(66,77){\makebox(0,8)[l]{$\cdots$}}
+\put(83,65){\framebox(62,33){\shortstack{Validation\\Blocks 13--14\\116,977}}}
+\put(150,77){\makebox(0,8)[l]{$\cdots$}}
+\put(169,65){\framebox(58,33){\shortstack{TEST\\Blocks 15--16\\146,461}}}
+\put(75,53){\makebox(0,8){50,861}}
+\put(157,53){\makebox(0,8){53,370}}
+\put(114,65){\vector(0,-1){26}}
+\put(0,8){\framebox(76,28){\shortstack{B13: model\\32,800 rows}}}
+\put(81,8){\framebox(71,28){\shortstack{Unused\\50,781 rows}}}
+\put(157,8){\framebox(76,28){\shortstack{B14: alert\\33,396 rows}}}
+\end{picture}
+
+\caption{Frozen source-position partition; box widths are schematic.}\label{fig:split}
+\end{figure}
+Figure~\ref{fig:split} distinguishes the unused internal validation interval from the excluded separators. Irradiance is required for offline partition construction. No target, source position or block identifier enters the models at inference.
+
+\section{Methodology}
+\subsection{Preprocessing and Feature Representation}
+The raw audit found no conventional missing cells. Sixty-two paired irradiance/temperature zeros were retained, as were extreme fault values and legitimate negative temperatures. The original near-zero irradiance clamp is irrelevant to E4 inference. For the new experiment, four raw channel values are retained, with TRAIN-fitted channel medians providing contingency replacement of nonfinite values. All predictors are numeric and no categorical encoding is required. The linear and neural families use TRAIN-fitted standardization, $z_j=(x_j-\mu_j)/\sigma_j$. Standardization controls relative feature scales for linear regularization and gradient-based training. Tree splitting depends on feature thresholds and does not need standardization \cite{pedregosa2011,sklearnscale}. All six models have four mathematical inputs, with no missingness indicators or derived features in this controlled comparison. The original RF E4's four indicators and LightGBM E4's extra features are therefore distinct representations (Table~\ref{tab:representations}).
+
+\begin{table}[tb]
+\centering
+\begin{tabular}{lrrr}
+\hline
+Configuration & Raw & Derived/flags & Inputs\\
+\hline
+Archive LR F6 & 6 & 0/6 & 12\\
+Archive RF E4 & 4 & 0/4 & 8\\
+Archive LightGBM E4 & 4 & 5/4 & 13\\
+Controlled six raw E4 & 4 & 0/0 & 4\\
+\hline
+\end{tabular}
+\caption{Physical and mathematical feature counts. Derived quantities require no new measurement.}\label{tab:representations}
+\end{table}
+Historical LR F6 used TRAIN medians and StandardScaler; RF E4 retained native scale. Historical LightGBM E4 used channel-specific power $V_1I_1$, $V_2I_2$, total power, absolute voltage difference and absolute current difference in addition to native-scale measurements and availability flags.
+
+\subsection{Six Classification Models}
+We compare logistic regression (LR), random forest (RF), LightGBM, a feed-forward artificial neural network (ANN) implemented as a multilayer perceptron (MLP), a convolutional neural network (CNN), and AdaBoost. LR estimates linear decision boundaries, RF aggregates bagged trees, LightGBM fits gradient-boosted trees, and AdaBoost combines shallow weighted trees. These four families use per-row sample weights and scikit-learn or LightGBM implementations. For ANN and CNN, NumPy implements weighted cross-entropy with mini-batch Adam optimization, rectified linear units (ReLU), and a softmax output over five classes. The CNN convolves a feature-axis vector ordered as (voltage 1, voltage 2, current 1, current 2) with a kernel of length two, producing three positions per filter before flattening. There are no temporal windows. We compare widths or filters 16 and 32 with a 15-epoch cap, patience four for block-13 macro-F1, batch size 4,096, learning rate .003 and L2 coefficient .0001. AdaBoost uses the installed discrete Stagewise Additive Modeling using a Multi-class Exponential loss (SAMME) formulation \cite{sklearnada} with weighted depth-two trees, 20 or 40 estimators and learning rate .5.
+
+\begin{table}[tb]
+\centering
+\begin{tabular}{lp{0.62\columnwidth}}
+\hline
+Model & Selected principal settings\\
+\hline
+LR & L-BFGS, $C=1$, 2000 iterations \\
+RF & 100 trees, depth 10, leaf 20, sqrt features \\
+LightGBM & 150 trees, .05 rate, depth 6, 31 leaves \\
+ANN & 32 hidden units, epoch 12, 325 parameters \\
+CNN & 32 filters, epoch 14, 581 parameters \\
+AdaBoost & 40 trees, depth 2, .5 rate \\
+\hline
+\end{tabular}
+\caption{Controlled raw E4 configurations. Neural checkpoint epochs selected on block 13.}\label{tab:hyper}
+\end{table}
+Table~\ref{tab:hyper} reports the chosen settings.
+
+\subsection{Training and Model Selection}
+Each candidate uses all 1,006,129 TRAIN observations. Class weights are $w_k=N/(5n_k)$, where $N$ and $n_k$ are total and class-specific TRAIN counts. The experiment uses seed 42. The best validation trial in each family is frozen. Candidate searches differ in scope by family, so this bounded comparison does not establish family-wide hyperparameter optima.
+
+The predictive choice maximizes block-13 macro-F1 subject to macro-F1 at least .80 and each hardware-class recall at least .90. A separate resource-constrained choice maximizes block-13 macro-F1 among predictive-eligible models with 95th-percentile latency (p95) at most 10 ms and serialized size at most 10 MiB. The criteria were specified before retrospective TEST reporting; resource ranking uses validation scores and local benchmark measurements.
+
+\subsection{Hardware-Alert Decision Rule}
+For hardware labels $\mathcal{H}=\{1,2,3\}$, the binary alert is derived from the combined class probability:
+\begin{equation}
+S_m(\mathbf{x})=\sum_{k\in\mathcal{H}}p_{m,k}(\mathbf{x}),\quad
+a_m(\mathbf{x})=\mathbf{1}[S_m(\mathbf{x})\geq \tau_m].
+\label{eq:alert}
+\end{equation}
+On block 14, select each model's threshold $\tau_m$ empirically to maximize hardware recall with combined nonhardware false-positive rate (FPR) at most .01. Ties favor lower FPR, then higher threshold. A zero-alert operating point is available. Equation~\ref{eq:alert} defines a binary decision distinct from Equation~\ref{eq:prediction}. The historical thresholds .419382 (LR F6), .591356 (RF E4) and .138600 (LightGBM E4) were selected by this procedure from earlier frozen scores. New thresholds are fitted independently using block 14. The selection receipt freezes six artifact hashes and thresholds ahead of retrospective TEST reporting.
+
+\section{Experimental Evaluation}
+\subsection{Experimental Setup}
+All candidates share the TRAIN population and the designated block-13 validation set. Block 14 contains 3,568 hardware and 29,828 nonhardware rows; TEST contains 7,041 and 139,420, respectively. Table~\ref{tab:hyper} specifies the frozen configurations. No retrospective TEST score enters model or threshold selection.
+
+\subsection{Evaluation Metrics}
+For class $k$, $TP_k$, $FP_k$ and $FN_k$ denote true positives, false positives and false negatives. Precision is $TP_k/(TP_k+FP_k)$, recall is $TP_k/(TP_k+FN_k)$ and macro F1-score (macro-F1) averages class F1:
+\begin{equation}
+ F_{1,\mathrm{macro}}=\tfrac15\sum_{k=0}^4
+ \frac{2TP_k}{2TP_k+FP_k+FN_k}.
+\label{eq:f1}
+\end{equation}
+Equation~\ref{eq:f1} weights each class equally despite unequal support. We also compute mean precision, recall and one-vs-rest average precision (AP). Aggregate hardware recall maps predictions 1--3 to hardware; nonhardware FPR uses true labels 0 and 4 as denominator. The same binary metrics assess thresholded alerts.
+
+\subsection{Computational Benchmarking}
+The controlled family benchmark uses a Windows 11 Intel Core Ultra 7 155H central processing unit (22 logical processors), Python 3.14.7, NumPy 2.5.5, scikit-learn 1.10.0 and LightGBM 4.7.0. For each model, 100 warmups precede 2,000 individual block-13 calls, including input transformation and probability computation with a two-thread limit and model loading outside the timer. LightGBM uses its native booster prediction API; the other implementations use their fitted prediction paths. Network transport and edge-hardware timing are outside the measurement. Serialized artifact size in mebibytes (MiB) describes stored fitted objects and preprocessing.
+
+\section{Results and Discussion}
+\subsection{Six-Model Classification Performance}
+\begin{table*}[t]
+\centering
+\begin{tabular}{lrrrrrrrrr}
+\hline
+Model & Phys./math. & F1 & Prec. & Rec. & AP & HW rec. & p50 ms & p95 ms & MiB \\
+\hline
+LR & 4/4 & 0.5886 & 0.6333 & 0.7769 & 0.6534 & 0.9967 & 0.249 & 0.604 & 0.0016 \\
+RF & 4/4 & 0.9641 & 0.9619 & 0.9688 & 0.9937 & 0.9896 & 50.156 & 53.534 & 8.1411 \\
+LightGBM & 4/4 & 0.7712 & 0.8749 & 0.7776 & 0.8927 & 0.9904 & 0.231 & 0.352 & 1.6428 \\
+ANN & 4/4 & 0.9503 & 0.9369 & 0.9688 & 0.9871 & 0.9967 & 0.396 & 0.679 & 0.0025 \\
+CNN & 4/4 & 0.9453 & 0.9325 & 0.9636 & 0.9806 & 0.9986 & 0.421 & 0.653 & 0.0035 \\
+AdaBoost & 4/4 & 0.8942 & 0.8759 & 0.9370 & 0.9023 & 0.9992 & 12.258 & 14.859 & 0.0586 \\
+\hline
+\end{tabular}
+\caption{Block-13 macro-F1, macro recall, argmax hardware recall, controlled p95 and model size. All configurations use four physical and four mathematical inputs.}\label{tab:controlled}
+\end{table*}
+\begin{table}[tb]
+\centering
+\begin{tabular}{lrrrrr}
+\hline
+Model & Short & Degr. & Open & Pred. & Joint \\
+\hline
+LR & 0.9805 & 0.9845 & 1.0000 & No & No \\
+RF & 0.9943 & 0.9583 & 1.0000 & Yes & No \\
+LightGBM & 0.3377 & 0.9648 & 0.6451 & No & No \\
+ANN & 0.9943 & 0.9787 & 1.0000 & Yes & Yes \\
+CNN & 0.9943 & 0.9845 & 1.0000 & Yes & Yes \\
+AdaBoost & 0.9318 & 0.9877 & 1.0000 & Yes & No \\
+\hline
+\end{tabular}
+\caption{Block-13 hardware subtype recall. Pred. denotes predictive eligibility; Joint denotes predictive eligibility plus both resource budgets.}\label{tab:eligibility}
+\end{table}
+\begin{figure}[tb]
+\centering
+\setlength{\unitlength}{1pt}
+\begin{picture}(225,103)
+\put(48,13){\line(1,0){142}}
+\put(48,3){\makebox(0,8){0}}
+\put(190,3){\makebox(0,8){1}}
+\put(48,96){\makebox(0,8)[l]{Macro-F1 on block 13}}
+\put(0,81){\makebox(0,8)[l]{LR}}
+\put(48,81){\rule{83.57pt}{5pt}}
+\put(193,81){\makebox(0,8)[l]{0.589}}
+\put(0,70){\makebox(0,8)[l]{RF}}
+\put(48,70){\rule{136.90pt}{5pt}}
+\put(193,70){\makebox(0,8)[l]{0.964}}
+\put(0,59){\makebox(0,8)[l]{LightGBM}}
+\put(48,59){\rule{109.51pt}{5pt}}
+\put(193,59){\makebox(0,8)[l]{0.771}}
+\put(0,48){\makebox(0,8)[l]{ANN}}
+\put(48,48){\rule{134.95pt}{5pt}}
+\put(193,48){\makebox(0,8)[l]{0.950}}
+\put(0,37){\makebox(0,8)[l]{CNN}}
+\put(48,37){\rule{134.23pt}{5pt}}
+\put(193,37){\makebox(0,8)[l]{0.945}}
+\put(0,26){\makebox(0,8)[l]{AdaBoost}}
+\put(48,26){\rule{126.98pt}{5pt}}
+\put(193,26){\makebox(0,8)[l]{0.894}}
+\end{picture}
+\caption{Controlled six-family validation scores.}\label{fig:validation}
+\end{figure}
+Table~\ref{tab:controlled} and Figure~\ref{fig:validation} summarize the common block-13 comparison. RF satisfied the recorded predictive constraints and was preferred on block 13. Its macro-F1 of 0.9641 exceeds that of the two neural models. Table~\ref{tab:eligibility} identifies the eligible candidates. LR recalls hardware well but has normal recall of 0.0557; LightGBM short-circuit recall is only 0.3377. The minimum hardware subtype recalls of ANN and CNN are 0.9787 and 0.9845. Aggregate hardware recall can therefore conceal poor discrimination among fault types.
+
+\subsection{Per-Class Error Analysis}
+\begin{table}[tb]
+\centering\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{lrrrrrr}
+\hline
+Model & F1 & 0 & 1 & 2 & 3 & 4 \\
+\hline
+LR & 0.6385 & 0.568 & 0.995 & 0.991 & 0.744 & 0.953 \\
+RF & 0.9521 & 0.951 & 0.999 & 0.993 & 1.000 & 0.987 \\
+LightGBM & 0.8942 & 0.963 & 0.665 & 0.992 & 0.998 & 0.980 \\
+ANN & 0.9718 & 0.978 & 1.000 & 0.996 & 1.000 & 0.981 \\
+CNN & 0.9595 & 0.964 & 1.000 & 0.997 & 1.000 & 0.970 \\
+AdaBoost & 0.8130 & 0.830 & 0.699 & 0.996 & 1.000 & 0.966 \\
+\hline
+\end{tabular}
+\caption{Retrospective TEST macro-F1 and per-class recall (0 normal, 1 short, 2 degradation, 3 open, 4 shade). Previously inspected TEST.}\label{tab:test}
+\end{table}
+\begin{table}[tb]
+\centering\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{lrrrrrr}
+\hline
+Class & LR & RF & LGBM & ANN & CNN & Ada \\
+\hline
+0 & 0.7213 & 0.9743 & 0.9802 & 0.9882 & 0.9806 & 0.9065 \\
+1 & 0.9862 & 0.9801 & 0.7843 & 0.9831 & 0.9838 & 0.8169 \\
+2 & 0.1887 & 0.9845 & 0.8495 & 0.9815 & 0.9775 & 0.7688 \\
+3 & 0.8527 & 0.9990 & 0.9992 & 1.0000 & 1.0000 & 0.9988 \\
+4 & 0.4435 & 0.8229 & 0.8579 & 0.9063 & 0.8558 & 0.5742 \\
+\hline
+\end{tabular}
+\caption{Per-class F1-score on retrospective TEST. Classes 0 and 4 remain nonhardware.}\label{tab:classf1}
+\end{table}
+\begin{table}[tb]
+\centering
+\begin{tabular}{rrrrrr}
+\hline
+True & 0 & 1 & 2 & 3 & 4 \\
+\hline
+0 & 118353 & 4 & 21 & 0 & 6134 \\
+1 & 2 & 2359 & 0 & 0 & 0 \\
+2 & 3 & 13 & 2254 & 0 & 0 \\
+3 & 0 & 0 & 0 & 2410 & 0 \\
+4 & 82 & 77 & 34 & 5 & 14710 \\
+\hline
+\end{tabular}
+\caption{Retrospective TEST confusion matrix for RF raw E4; rows true class and columns predicted class.}\label{tab:confusion}
+\end{table}
+Tables~\ref{tab:test} and \ref{tab:classf1} report retrospective TEST class recall and F1. RF obtained macro-F1 0.9521; ANN has the highest retrospective score. Table~\ref{tab:confusion} records 6,134 normal rows classified as shade and 0 short-circuit rows classified as degradation by RF. Open-circuit recall was 1.0000. The ANN and CNN assigned 2,733 and 4,426 normal observations to shade, respectively. LightGBM and AdaBoost assigned 715 and 663 short-circuit rows to degradation. Normal and shade overlap in TRAIN electrical distributions; an instantaneous operating point cannot reliably establish environmental cause. Subtype errors affect maintenance diagnosis even when the broader hardware alert is correct. Prior TEST exposure makes these comparisons descriptive.
+
+\subsection{Hardware-Alert Performance}
+\begin{table}[tb]
+\centering\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{lrrrrr}
+\hline
+Model & Thr. & B14 R & FPR & TEST R & FPR \\
+\hline
+LR & 0.999973 & 0.1906 & 0.0100 & 0.1879 & 0.0041 \\
+RF & 0.497629 & 1.0000 & 0.0032 & 0.9989 & 0.0011 \\
+LightGBM & 0.681027 & 1.0000 & 0.0026 & 0.9807 & 0.0008 \\
+ANN & 0.625469 & 1.0000 & 0.0023 & 0.9997 & 0.0009 \\
+CNN & 0.689327 & 1.0000 & 0.0026 & 1.0000 & 0.0010 \\
+AdaBoost & 0.596329 & 0.9605 & 0.0035 & 0.8798 & 0.0015 \\
+\hline
+\end{tabular}
+\caption{Frozen block-14 alert thresholds, hardware recall (R) and nonhardware false-positive rate (FPR) on block 14 and retrospective TEST. Thresholds shown rounded.}\label{tab:alerts}
+\end{table}
+Table~\ref{tab:alerts} records model-specific frozen thresholds and both validation and retrospective rates. The RF threshold was 0.497629; retrospective hardware recall was 0.9989, FPR 0.00109. LR's threshold yielded TEST alert recall of 0.1879, illustrating the sensitivity cost of limiting nonhardware false alerts. A subtype classification error may still produce a binary hardware alert; alert performance must be interpreted separately from argmax classification.
+
+\subsection{Predictive and Computational Trade-offs}
+\begin{figure}[tb]
+\centering
+\setlength{\unitlength}{1pt}
+\begin{picture}(225,111)
+\put(49,13){\line(1,0){136}}
+\put(49,103){\makebox(0,8)[l]{Local p95 latency (ms, log scale)}}
+\put(49,10){\line(0,1){3}}
+\put(49,0){\makebox(0,8){$10^{-2}$}}
+\put(83,10){\line(0,1){3}}
+\put(83,0){\makebox(0,8){$10^{-1}$}}
+\put(117,10){\line(0,1){3}}
+\put(117,0){\makebox(0,8){$10^{0}$}}
+\put(151,10){\line(0,1){3}}
+\put(151,0){\makebox(0,8){$10^{1}$}}
+\put(185,10){\line(0,1){3}}
+\put(185,0){\makebox(0,8){$10^{2}$}}
+\put(151,13){\line(0,1){84}}
+\put(0,85){\makebox(0,8)[l]{LR}}
+\put(110,88){\circle*{5}}
+\put(190,85){\makebox(0,8)[l]{0.604}}
+\put(0,73){\makebox(0,8)[l]{RF}}
+\put(176,76){\circle*{5}}
+\put(190,73){\makebox(0,8)[l]{53.534}}
+\put(0,61){\makebox(0,8)[l]{LightGBM}}
+\put(102,64){\circle*{5}}
+\put(190,61){\makebox(0,8)[l]{0.352}}
+\put(0,49){\makebox(0,8)[l]{ANN}}
+\put(111,52){\circle*{5}}
+\put(190,49){\makebox(0,8)[l]{0.679}}
+\put(0,37){\makebox(0,8)[l]{CNN}}
+\put(111,40){\circle*{5}}
+\put(190,37){\makebox(0,8)[l]{0.653}}
+\put(0,25){\makebox(0,8)[l]{AdaBoost}}
+\put(157,28){\circle*{5}}
+\put(190,25){\makebox(0,8)[l]{14.859}}
+\end{picture}
+\caption{Controlled p95 latency per model, log scale. Vertical line indicates the 10 ms target.}\label{fig:resource}
+\end{figure}
+LightGBM yielded the lowest measured p95 in Figure~\ref{fig:resource} (0.35 ms), but failed the predictive eligibility criteria. RF measured 53.53 ms p95 and 8.1411 MiB. The predictive and resource criteria were satisfied by ANN and CNN. The highest validation macro-F1 among those was ANN. ANN recorded 0.9503 block-13 macro-F1, 0.9718 retrospective TEST macro-F1, 0.679 ms p95 and 0.00246 MiB. The neural models trade a small validation F1 reduction for substantially lower local latency. The model ranking depends on the predictive and computational constraints.
+
+\begin{table}[tb]
+\centering
+\begin{tabular}{lrr}
+\hline
+Historical configuration & B13 F1 & TEST F1\\
+\hline
+LR F6 (12 inputs) & .8939 & .8984\\
+RF E4 (8 inputs) & .9563 & .9505\\
+LightGBM E4 (13 inputs) & .8557 & .9021\\
+\hline
+\end{tabular}
+\caption{Preserved historical comparisons on distinct input representations. TEST was previously inspected.}\label{tab:historical}
+\end{table}
+Table~\ref{tab:historical} retains the archived scores; these configurations used different mathematical representations and an earlier fitting environment. The controlled raw-E4 results cannot isolate the effect of removing constant flags from changes in software and fitted model structure.
+
+The archived original benchmark measured LR F6 p95 14.72 ms and .00374 MiB, RF E4 36.81 ms and 11.67 MiB, and LightGBM E4 6.12 ms and 1.57 MiB. These historical benchmarks use different representations and fitting environments.
+
+Latency reflects implementation overhead, model structure and runtime; a single host and timing pass cannot establish device-independent rankings. The single installation, induced fault episodes, absence of timestamps and previously inspected TEST partition limit generalization. Source-order splitting reduces mixing of adjacent records without proving independent events. Score thresholds are empirical and probability outputs have no independent calibration guarantee. Row-level false-positive rates cannot establish alerts per hour.
+
+\section{Conclusion and Future Work}
+We evaluated six established model families with the same four electrical measurements, source-order split and fault-sensitivity criteria. RF satisfied the recorded predictive constraints and was preferred on block 13. Under the additional local resource budgets, ANN was selected. The comparison is limited by prior TEST exposure, induced faults and a single installation. Future work requires independent timestamped fault events across installations, event-level uncertainty, operational cost assessment, and repeatable timing, peak memory and energy measurements on the intended processor.
+
+\section*{Ethical Statement}
+The public dataset describes equipment measurements. Missed faults and false alerts can affect maintenance and safety; the classifiers require field validation and human inspection before operational use. They are not validated protective relays.
+
+\clearpage
+\section*{Use of AI}
+OpenAI Codex assisted with implementation, literature organization, drafting, and evaluation checks. The controlled experiments were run using the recorded frozen data and configurations. Numerical tables were generated from the saved evaluation results. Human authors are responsible for reviewing the manuscript and research evidence.
+\bibliographystyle{named}
+\bibliography{dli27}
+\end{document}
