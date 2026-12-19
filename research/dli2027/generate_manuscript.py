@@ -128,44 +128,59 @@ resource_eligible = [f for f in qualifiers if tm[f]["benchmark"]["p95_ms"] <= 10
 resource_selected = max(resource_eligible, key=lambda f: vm[f]["validation"]["macro_f1"]) if resource_eligible else None
 resource_text = ("The predictive and resource criteria were satisfied by " + (" and ".join(resource_eligible) if len(resource_eligible) <= 2 else ", ".join(resource_eligible)) + ". The highest validation macro-F1 among those was " + resource_selected + "."
                  if resource_eligible else "No model met both resource targets and the predictive criteria.")
-results = "\n".join([result_table, eligibility_table, "\n".join(plot), "\n".join(resource), class_table, f1_table, alert_table, conf_table,
-    r"Table~\ref{tab:controlled} and Figure~\ref{fig:validation} give the model-selection evidence. "
-    + selection_text + f" Its block-13 macro-F1 was {val['macro_f1']:.4f}, "
-    + f"and retrospective TEST macro-F1 was {test['macro_f1']:.4f}. "
-    + r"Table~\ref{tab:eligibility} shows that aggregate hardware recall alone can conceal subtype errors. Tables~\ref{tab:test} and \ref{tab:classf1} give retrospective subtype performance. "
+performance = "\n".join([result_table, eligibility_table, "\n".join(plot),
+    r"Table~\ref{tab:controlled} and Figure~\ref{fig:validation} summarize the common block-13 comparison. "
+    + selection_text + f" Its macro-F1 of {val['macro_f1']:.4f} exceeds that of the two neural models. "
+    + r"Table~\ref{tab:eligibility} identifies the eligible candidates. "
+    + f"LR recalls hardware well but has normal recall of {vm['LR']['validation']['class_recall'][0]:.4f}; "
+    + f"LightGBM short-circuit recall is only {vm['LightGBM']['validation']['class_recall'][1]:.4f}. "
+    + f"The minimum hardware subtype recalls of ANN and CNN are {min(vm['ANN']['validation']['class_recall'][1:4]):.4f} and {min(vm['CNN']['validation']['class_recall'][1:4]):.4f}. "
+    + "Aggregate hardware recall can therefore conceal poor discrimination among fault types."])
+
+errors = "\n".join([class_table, f1_table, conf_table,
+    rf"Tables~\ref{{tab:test}} and \ref{{tab:classf1}} report retrospective TEST class recall and F1. {representative} obtained macro-F1 {test['macro_f1']:.4f}; ANN has the highest retrospective score. "
     + rf"Table~\ref{{tab:confusion}} records {cm[0][4]:,} normal rows classified as shade and "
     + rf"{cm[1][2]:,} short-circuit rows classified as degradation by {representative}. "
     + f"Open-circuit recall was {test['class_recall'][3]:.4f}. "
-    + r"Table~\ref{tab:alerts} gives the separate alert results. "
-    + f"The frozen threshold for {representative} was {alerts['threshold']:.6f}; retrospective TEST alert recall was {alerts['hardware_recall']:.4f}, FPR {alerts['fpr']:.5f}. "
-    + "A missed hardware subtype may still generate a binary hardware alert. "
-    + f"The ANN and CNN had block-13 minimum hardware recalls of {min(vm['ANN']['validation']['class_recall'][1:4]):.4f} and {min(vm['CNN']['validation']['class_recall'][1:4]):.4f}, respectively. "
-    + f"Despite LR's high hardware sensitivity, its normal recall on block 13 was {vm['LR']['validation']['class_recall'][0]:.4f}. "
-    + f"LightGBM short-circuit recall on block 13 was {vm['LightGBM']['validation']['class_recall'][1]:.4f}. "
-    + f"On retrospective TEST, the ANN assigned {tm['ANN']['test']['confusion'][0][4]:,} normal observations to shade, whereas the CNN assigned {tm['CNN']['test']['confusion'][0][4]:,}. "
-    + f"LightGBM and AdaBoost assigned {tm['LightGBM']['test']['confusion'][1][2]} and {tm['AdaBoost']['test']['confusion'][1][2]} short-circuit rows to degradation, respectively. LR's frozen alert cutoff yielded TEST hardware alert recall of {tm['LR']['test_alert']['hardware_recall']:.4f}. These errors involve different operational decisions from missed equipment alerts."])
+    + f"The ANN and CNN assigned {tm['ANN']['test']['confusion'][0][4]:,} and {tm['CNN']['test']['confusion'][0][4]:,} normal observations to shade, respectively. "
+    + f"LightGBM and AdaBoost assigned {tm['LightGBM']['test']['confusion'][1][2]} and {tm['AdaBoost']['test']['confusion'][1][2]} short-circuit rows to degradation. "
+    + "Normal and shade overlap in TRAIN electrical distributions; an instantaneous operating point cannot reliably establish environmental cause. "
+    + "Subtype errors affect maintenance diagnosis even when the broader hardware alert is correct. Prior TEST exposure makes these comparisons descriptive."])
+
+alert_results = "\n".join([alert_table,
+    r"Table~\ref{tab:alerts} records model-specific frozen thresholds and both validation and retrospective rates. "
+    + f"The {representative} threshold was {alerts['threshold']:.6f}; retrospective hardware recall was {alerts['hardware_recall']:.4f}, FPR {alerts['fpr']:.5f}. "
+    + f"LR's threshold yielded TEST alert recall of {tm['LR']['test_alert']['hardware_recall']:.4f}, illustrating the sensitivity cost of limiting nonhardware false alerts. "
+    + "A subtype classification error may still produce a binary hardware alert; alert performance must be interpreted separately from argmax classification."])
 fast = min(families, key=lambda f: tm[f]["benchmark"]["p95_ms"])
-compute = (f"{fast} yielded the lowest measured p95 in Figure~\\ref{{fig:resource}} ({tm[fast]['benchmark']['p95_ms']:.2f} ms). "
-           + f"{representative} measured {bench['p95_ms']:.2f} ms p95 and {bench['size_MiB']:.4f} MiB. "
-           + resource_text + (f" {resource_selected} recorded {vm[resource_selected]['validation']['macro_f1']:.4f} block-13 macro-F1, {tm[resource_selected]['test']['macro_f1']:.4f} retrospective TEST macro-F1, {tm[resource_selected]['benchmark']['p95_ms']:.3f} ms p95 and {tm[resource_selected]['benchmark']['size_MiB']:.5f} MiB." if resource_selected else "") + " Physical channel count is identical across the controlled models, but model structure, preprocessing and runtime overhead differ. "
-           + "Normal and shade have overlapping electrical distributions in TRAIN; voltage and current at one instant cannot reliably establish environmental cause. "
-           + "The use of correlated input channels makes feature-specific causal interpretation unwarranted.")
-conclusion = (selection_text + f" Retrospective TEST macro-F1 of {test['macro_f1']:.4f} describes the original source population. "
-              + resource_text + " Future work should use independently acquired, timestamped fault events and evaluate the intended deployment processor.")
+compute = "\n".join(["\n".join(resource),
+    f"{fast} yielded the lowest measured p95 in Figure~\\ref{{fig:resource}} ({tm[fast]['benchmark']['p95_ms']:.2f} ms), but failed the predictive eligibility criteria. "
+    + f"{representative} measured {bench['p95_ms']:.2f} ms p95 and {bench['size_MiB']:.4f} MiB. "
+    + resource_text + (f" {resource_selected} recorded {vm[resource_selected]['validation']['macro_f1']:.4f} block-13 macro-F1, "
+        f"{tm[resource_selected]['test']['macro_f1']:.4f} retrospective TEST macro-F1, "
+        f"{tm[resource_selected]['benchmark']['p95_ms']:.3f} ms p95 and {tm[resource_selected]['benchmark']['size_MiB']:.5f} MiB." if resource_selected else "")
+    + " The neural models trade a small validation F1 reduction for substantially lower local latency. The model ranking depends on the predictive and computational constraints."])
+conclusion = (
+    "We evaluated six established model families with the same four electrical measurements, source-order split and fault-sensitivity criteria. "
+    + selection_text + " Under the additional local resource budgets, " + resource_selected + " was selected. "
+    + "The comparison is limited by prior TEST exposure, induced faults and a single installation. "
+    + "Future work requires independent timestamped fault events across installations, event-level uncertainty, operational cost assessment, and repeatable timing, peak memory and energy measurements on the intended processor.")
 abstract = (
-    "Photovoltaic monitoring must distinguish hardware faults from natural shade using available measurements. "
-    "We compare logistic regression, random forest (RF), LightGBM, a feed-forward artificial neural network (ANN), "
-    "a feature-axis convolutional neural network (CNN), and AdaBoost on four electrical predictors from 1,373,798 records at one Brazilian installation. "
-    "All six candidates use the same frozen source-order TRAIN population, with preprocessing fitted on TRAIN, model selection on block 13 "
-    "and independent hardware-alert threshold selection on block 14. "
-    + selection_text + f" Its validation macro F1-score is {val['macro_f1']:.4f} and retrospective TEST macro-F1 is {test['macro_f1']:.4f}. "
-    + f"The controlled local single-record 95th-percentile (p95) latency and serialized size are {bench['p95_ms']:.2f} ms and {bench['size_MiB']:.4f} MiB. "
-    + resource_text + (f" It reached {vm[resource_selected]['validation']['macro_f1']:.4f} validation and {tm[resource_selected]['test']['macro_f1']:.4f} retrospective TEST macro-F1, with {tm[resource_selected]['benchmark']['p95_ms']:.3f} ms p95 and {tm[resource_selected]['benchmark']['size_MiB']:.5f} MiB. " if resource_selected else "") + " Prior TEST inspection and the absence of independent installation data limit claims of field generalization."
+    "Photovoltaic operating-state diagnosis requires identifying rare hardware faults while distinguishing natural shade using limited measurements. "
+    "Existing studies vary in input modalities and evaluation protocols, complicating comparisons of diagnostic performance and computational cost. "
+    "We compare six established model families using four electrical predictors from 1,373,798 records at one Brazilian installation. "
+    "All candidates use frozen source-order partitions, TRAIN-fitted preprocessing, block-13 model selection and separate block-14 hardware-alert thresholds. "
+    + f"Random forest achieves the highest validation macro F1-score ({val['macro_f1']:.4f}) while satisfying minority hardware recall constraints. "
+    + f"The artificial neural network is selected when local latency and serialized size budgets are added, achieving {vm[resource_selected]['validation']['macro_f1']:.4f} validation macro-F1, "
+    + f"{tm[resource_selected]['benchmark']['p95_ms']:.3f} ms 95th-percentile latency and {tm[resource_selected]['benchmark']['size_MiB']:.5f} MiB. "
+    + f"Its retrospective TEST macro-F1 is {tm[resource_selected]['test']['macro_f1']:.4f}. "
+    + "The results distinguish predictive and resource-constrained selection and show class-specific error patterns. "
+    + "Prior TEST exposure and the single installation limit claims of independent field generalization."
 )
 template = (source / "body-template.tex").read_text(encoding="utf8")
 split = (source / "split.tex").read_text(encoding="utf8")
 for key, value in {"ABSTRACT": abstract, "HYPER": "\n".join(hyper), "SPLIT": split,
-                   "RESULTS": results, "COMPUTE": compute, "CONCLUSION": conclusion, "COUNTS": (source / "counts.tex").read_text(encoding="utf8")}.items():
+                   "PERFORMANCE": performance, "ERRORS": errors, "ALERTS": alert_results, "COMPUTE": compute, "CONCLUSION": conclusion, "COUNTS": (source / "counts.tex").read_text(encoding="utf8")}.items():
     template = template.replace("@@" + key + "@@", value)
 if "@@" in template:
     raise ValueError("Unresolved manuscript placeholder")
